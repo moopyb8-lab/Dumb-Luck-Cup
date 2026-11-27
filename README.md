@@ -1,57 +1,42 @@
-# Dumb Luck Cup - Deployment Instructions
+# ⚠️ DEPRECATED — DO NOT USE
 
-## Quick Deploy to Vercel (Recommended - 5 minutes)
+This repository is an abandoned prototype from 2024. It is not deployed
+anywhere, and nothing committed here reaches the live site.
 
-### Option 1: Using Vercel CLI (Easiest)
+**The live Dumb Luck Cup is [moopyb8-lab/dumbluckcup](https://github.com/moopyb8-lab/dumbluckcup)**,
+deployed by Vercel to [www.dumbluckcup.com](https://www.dumbluckcup.com).
 
-1. **Install Vercel CLI:**
-   ```bash
-   npm install -g vercel
-   ```
+## If you came here to upload a file
 
-2. **Deploy:**
-   ```bash
-   cd dumb-luck-app
-   vercel
-   ```
+You are in the wrong repository. Go to
+[moopyb8-lab/dumbluckcup](https://github.com/moopyb8-lab/dumbluckcup)
+instead. The two names are easy to confuse:
 
-3. Follow the prompts (just press Enter for defaults)
-4. Your app will be live at a vercel.app URL!
+| | |
+|---|---|
+| `dumbluckcup` | **live** — one word, no hyphens |
+| `Dumb-Luck-Cup` | this one — dead, hyphenated |
 
-### Option 2: Using Vercel Website (No coding needed)
+A file uploaded here will appear to work and will change nothing.
 
-1. **Go to:** https://vercel.com/signup
-2. **Sign up** with GitHub, GitLab, or Bitbucket (free account)
-3. **Click "Add New Project"**
-4. **Upload this entire `dumb-luck-app` folder**
-5. Vercel will auto-detect it's a Vite/React app
-6. Click **"Deploy"**
-7. Done! You'll get a live URL
+## What this repository actually holds
 
-### Option 3: GitHub + Vercel (Best for updates)
+An early React prototype: NFL Week 12 of the **2024** season, Yahoo
+spreads, in-memory storage that reset on every refresh. It predates the
+Firebase rebuild entirely — its leaderboard has no concept of archived
+weeks. None of it is current, and none of it should be copied forward.
 
-1. **Create a GitHub account** (if you don't have one)
-2. **Upload this folder to a new GitHub repo**
-3. **Go to Vercel.com** and sign in with GitHub
-4. **Import your repository**
-5. Click Deploy
-6. Every time you push to GitHub, it auto-deploys!
+## Security note
 
-## Features
+The previous version of this file published a commissioner username and
+password in plaintext. Those credentials belonged to this prototype, which
+no longer runs. They have been removed from the current file, but they
+remain visible in this repository's commit history. Purging that history,
+or archiving the repository outright, needs owner access.
 
-- ✅ Auto-fetch NFL Week 12 2024 + NCAA games
-- ✅ Yahoo Sports Spread display
-- ✅ Team helmet badges
-- ✅ Leaderboard
-- ✅ Commissioner tools
-- ✅ Pick tracking
+## Suggested disposal
 
-## Commissioner Login
-
-- Username: `commissioner`
-- Password: `dlcadmin2025`
-
-## Note
-
-Currently uses in-memory storage (resets on refresh). To add persistence, you'll need to set up a database like Supabase or Firebase (I can help with that later).
-commit
+An account with admin rights on this repository should archive it
+(Settings → General → Danger Zone → Archive this repository), which makes
+it read-only and labels it as archived everywhere it appears. Renaming it
+to something like `dumbluckcup-OLD-do-not-use` would help too.
