@@ -414,25 +414,245 @@
       color: #991b1b;
       border-left: 4px solid #ef4444;
     }
-  </style>
+  
+    /* ── Navigation ─────────────────────────────── */
+    nav.page-nav {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    nav.page-nav::-webkit-scrollbar { display: none; }
+
+    .nav-btn {
+      background: var(--border);
+      border: none;
+      color: var(--muted);
+      border-radius: 20px;
+      padding: 8px 18px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+
+    .nav-btn:hover {
+      background: var(--muted);
+      color: var(--text);
+    }
+
+    /* ─── Admin Access Gate ──────────────────────────────────────────── */
+    #mainContainer { display: none; }
+    html.dlc-admin-unlocked #mainContainer { display: block; }
+    html.dlc-admin-unlocked #adminGate { display: none; }
+
+    #adminGate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 20%, #764ba2 0%, #3a2d6b 45%, #14102b 100%);
+      padding: 20px;
+    }
+
+    .gate-card {
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 20px;
+      padding: 44px 36px;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+      animation: gateIn 0.4s ease;
+    }
+
+    @keyframes gateIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .gate-card.shake { animation: gateShake 0.4s; }
+
+    @keyframes gateShake {
+      0%, 100% { transform: translateX(0); }
+      20%      { transform: translateX(-8px); }
+      40%      { transform: translateX(8px); }
+      60%      { transform: translateX(-6px); }
+      80%      { transform: translateX(6px); }
+    }
+
+    .gate-icon {
+      font-size: 34px;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 0 14px rgba(245,197,24,0.55));
+    }
+
+    .gate-card h2 {
+      color: #fff;
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    .gate-card p {
+      color: rgba(255,255,255,0.55);
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+
+    .gate-dots {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .gate-dot {
+      width: 44px;
+      height: 54px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.08);
+      border: 1.5px solid rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: #f5c518;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .gate-dot.filled {
+      border-color: #f5c518;
+      background: rgba(245,197,24,0.14);
+    }
+
+    .gate-error {
+      color: #ff8a8a;
+      font-size: 12px;
+      min-height: 16px;
+      margin: 8px 0 18px;
+    }
+
+    .gate-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .gate-key {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 600;
+      font-family: inherit;
+      padding: 14px 0;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .gate-key:hover  { background: rgba(255,255,255,0.16); }
+    .gate-key:active { transform: scale(0.94); }
+
+    .gate-key-clear, .gate-key-back {
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    @keyframes coinFlipSpin {
+      0%   { transform: rotateY(0deg); }
+      100% { transform: rotateY(1080deg); }
+    }
+    .coin-flipping { display: inline-block; animation: coinFlipSpin 0.9s ease-out; }
+  
+    /* The page you are already on: lit, and not clickable-looking. */
+    .nav-btn[aria-current="page"] {
+      background: rgba(245,197,24,0.14);
+      border-color: rgba(245,197,24,0.45);
+      color: #f5c518;
+      cursor: default;
+    }
+    .nav-btn[aria-current="page"]:hover {
+      transform: none;
+      background: rgba(245,197,24,0.14);
+      border-color: rgba(245,197,24,0.45);
+    }
+</style>
   <!-- Firebase SDK -->
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
   <script src="firebase-config.js"></script>
+  <script src="espn-api.js"></script>
 </head>
 <body>
-  <div class="container">
+  <div id="adminGate">
+    <div class="gate-card">
+      <div class="gate-icon">🔒</div>
+      <h2>Commissioner Access</h2>
+      <p>Enter the admin code to continue</p>
+      <div class="gate-dots">
+        <div class="gate-dot"></div>
+        <div class="gate-dot"></div>
+        <div class="gate-dot"></div>
+        <div class="gate-dot"></div>
+      </div>
+      <div class="gate-error" id="gateError"></div>
+      <div class="gate-keypad">
+        <button type="button" class="gate-key" onclick="gateKeyPress('1')">1</button>
+        <button type="button" class="gate-key" onclick="gateKeyPress('2')">2</button>
+        <button type="button" class="gate-key" onclick="gateKeyPress('3')">3</button>
+        <button type="button" class="gate-key" onclick="gateKeyPress('4')">4</button>
+        <button type="button" class="gate-key" onclick="gateKeyPress('5')">5</button>
+        <button type="button" class="gate-key" onclick="gateKeyPress('6')">6</button>
+        <button type="button" class="gate-key" onclick="gateKeyPress('7')">7</button>
+        <button type="button" class="gate-key" onclick="gateKeyPress('8')">8</button>
+        <button type="button" class="gate-key" onclick="gateKeyPress('9')">9</button>
+        <button type="button" class="gate-key gate-key-clear" onclick="gateClear()">Clear</button>
+        <button type="button" class="gate-key" onclick="gateKeyPress('0')">0</button>
+        <button type="button" class="gate-key gate-key-back" onclick="gateBackspace()">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mainContainer" class="container">
     <header>
       <h1>🏈 Dumb Luck Cup - Game Management</h1>
       <p class="subtitle">Commissioner Admin Panel</p>
     </header>
     
-    <div class="tabs">
+    <nav class="page-nav">
+  <a href="/" class="nav-btn">🏠 Home</a>
+  <a href="/picks" class="nav-btn">🏈 Make Picks</a>
+  <a href="/dlc-leaderboard-firebase-FINAL.html" class="nav-btn">📊 Leaderboard</a>
+  <a href="/dlc-results.html" class="nav-btn">📋 Results</a>
+  <a href="/dlc-honor-roll.html" class="nav-btn">🏆 Honor Roll</a>
+  <a href="/dlc-rules.html" class="nav-btn">📖 Rules & FAQ</a>
+  <a href="/dlc-admin-panel-firebase-FINAL.html" class="nav-btn" aria-current="page">⚙️ Admin</a>
+</nav>
+
+<div class="tabs">
       <button class="tab active" data-tab="overview">Overview</button>
       <button class="tab" data-tab="games">Manage Games</button>
       <button class="tab" data-tab="spreads">Update Spreads</button>
       <button class="tab" data-tab="load">Load New Week</button>
       <button class="tab" data-tab="scores">🏆 Enter Scores</button>
+      <button class="tab" data-tab="picks">📬 Submitted Picks</button>
+      <button class="tab" data-tab="email">📧 Email</button>
     </div>
     
     <!-- Overview Tab -->
@@ -515,8 +735,9 @@
         </div>
         
         <button class="btn btn-primary" onclick="openAddGameModal()">+ Add Game</button>
+        <button class="btn btn-secondary" style="color:#c0392b;border-color:#c0392b;" onclick="clearAllGames()">🗑️ Clear All Games</button>
       </div>
-      
+
       <div style="max-height: 600px; overflow-y: auto;">
         <table class="games-table">
           <thead>
@@ -574,11 +795,64 @@
     <!-- Load New Week Tab -->
     <div class="tab-content" data-content="load">
 
-      <!-- STEP 1: Paste from Yahoo -->
+      <!-- STEP 0: Auto-load from ESPN -->
+      <div style="background:#eafaf1; border-left:4px solid #10b981; border-radius:8px; padding:20px; margin-bottom:28px;">
+        <h3 style="margin-bottom:6px;">🏈 Auto-load from ESPN (beta)</h3>
+        <p style="color:#444; font-size:14px; line-height:1.8; margin-bottom:14px;">
+          Pulls this week's games and spreads straight from ESPN — no copy/paste.
+          Still being tested; if a league/date range comes back thin or a spread
+          looks wrong, fall back to the Yahoo paste method below and let Da Commish know.
+        </p>
+        <div class="controls" style="margin-bottom:14px;">
+          <div class="filter-group">
+            <label style="font-weight:500; font-size:14px;">From:</label>
+            <input type="date" id="espnFromDate" style="width:150px;">
+            <label style="font-weight:500; font-size:14px; margin-left:10px;">To:</label>
+            <input type="date" id="espnToDate" style="width:150px;">
+            <label style="font-weight:500; font-size:14px; margin-left:10px;">Leagues:</label>
+            <label style="font-size:13px; margin-left:6px;"><input type="checkbox" id="espnIncludeNFL" checked> NFL</label>
+            <label style="font-size:13px; margin-left:10px;"><input type="checkbox" id="espnIncludeCFB" checked> FBS</label>
+          </div>
+          <div class="filter-group" style="margin-top:10px;">
+            <label style="font-weight:500; font-size:14px;">Tag as Week:</label>
+            <input type="number" id="espnWeek" value="1" min="1" max="18" style="width:70px;">
+            <label style="font-weight:500; font-size:14px; margin-left:10px;">Season:</label>
+            <input type="number" id="espnSeason" value="2026" min="2020" max="2030" style="width:80px;">
+            <span style="font-size:12px; color:#888; margin-left:10px;">(just labels the imported games — doesn't affect what ESPN returns)</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:center;">
+          <button class="btn btn-primary" onclick="fetchFromESPN()">🔄 Fetch from ESPN</button>
+          <button class="btn btn-secondary" onclick="clearESPNPreview()">Clear</button>
+          <span id="espnFetchStatus" style="font-size:13px; color:#666;"></span>
+        </div>
+        <div id="espnPreview" style="margin-top:20px;"></div>
+      </div>
+
+      <!-- STEP 1: Yahoo Sports (fallback) -->
       <div style="background:#f0f4ff; border-left:4px solid #667eea; border-radius:8px; padding:20px; margin-bottom:28px;">
-        <h3 style="margin-bottom:6px;">📋 How to load games from Yahoo Sports</h3>
+        <h3 style="margin-bottom:6px;">📋 Yahoo Sports (fallback)</h3>
+        <p style="color:#444; font-size:14px; line-height:1.8; margin-bottom:14px;">
+          Yahoo has no public API like ESPN, so "Fetch from Yahoo" works by pulling
+          <strong>sports.yahoo.com/nfl/schedule/</strong> (or <strong>college-football/schedule/</strong>
+          for FBS) server-side and running its text through the same parser as pasting by hand —
+          a shortcut for the copy step, not a real API. That schedule page always shows the
+          current week with no URL to update, unlike the old article-based pages this used to
+          point at. Always check the preview below before importing either way.
+        </p>
+        <div style="margin-bottom:14px;">
+          <label style="display:block; font-weight:500; font-size:13px; margin-bottom:6px;">
+            Yahoo page to fetch (edit this if it 404s, or if the schedule page ever stops carrying spreads):
+          </label>
+          <input type="text" id="yahooSourceUrl" placeholder="Leave blank to use the schedule page for the selected league below"
+                 style="width:100%; padding:8px 12px; border:1px solid #ccc; border-radius:6px; font-size:13px; font-family:monospace;">
+        </div>
+        <div style="display:flex; gap:12px; align-items:center; margin-bottom:14px;">
+          <button class="btn btn-primary" onclick="fetchFromYahoo()">🔄 Fetch from Yahoo</button>
+          <span id="yahooFetchStatus" style="font-size:13px; color:#666;"></span>
+        </div>
         <ol style="color:#444; font-size:14px; line-height:2; margin-left:18px;">
-          <li>Go to <strong>sports.yahoo.com/nfl/betting</strong> (or college-football)</li>
+          <li>Or paste a different Yahoo page above if the schedule page ever stops working</li>
           <li>Find the weekly spreads article (e.g. "Full list of Week 8 spreads")</li>
           <li>Select all the game lines and copy them</li>
           <li>Paste below — the parser does the rest</li>
@@ -635,27 +909,39 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
       <p style="color:#666; font-size:13px; margin-bottom:14px;">101 sample games for Week 8 with realistic spreads — useful for testing.</p>
       <button class="btn btn-secondary" onclick="loadWeek8TestData()">Load Week 8 Test Data (101 games)</button>
     </div>
-  </div>
-  
+
   <!-- Scores Tab -->
   <div class="tab-content" data-content="scores">
 
     <div style="background:#f0f4ff;border-left:4px solid #667eea;border-radius:8px;padding:20px;margin-bottom:24px;">
       <h3 style="margin-bottom:6px;">How scoring works</h3>
       <p style="color:#444;font-size:14px;line-height:1.8;">
-        Enter the final score for each completed game. The app will automatically calculate
-        each player's points using the <strong>locked spread</strong> (set at kickoff).<br>
+        Click <strong>✅ Score Games That Are Over</strong> to auto-fill scores (and
+        auto-lock any game that isn't locked yet) for every loaded game ESPN reports as
+        final — click it again any time to pick up newly-finished games. A daily job
+        also runs this automatically at 9 PM Pacific, so this button is mainly for
+        checking sooner. Games ESPN doesn't have a clean match for still need a score
+        typed in by hand below. Every player's points are calculated automatically from
+        the <strong>locked spread</strong> (set at kickoff) the moment a score is
+        entered, by hand or automatically — there's no separate "calculate" step.<br>
         ✅ Cover = <strong>2 pts</strong> &nbsp;·&nbsp; 🤝 Push = <strong>1 pt</strong> &nbsp;·&nbsp; ❌ No cover = <strong>0 pts</strong>
       </p>
     </div>
 
     <div class="controls" style="margin-bottom:16px;">
-      <button class="btn btn-primary" onclick="scoreAllGames()">⚡ Calculate All Scores</button>
+      <button class="btn btn-primary" onclick="loadFinishedGamesWithFinalSpread()">📥 Load Finished Games With Final Spread</button>
+      <button class="btn btn-secondary" onclick="syncFinalScoresFromESPN()">✅ Score Games That Are Over</button>
+      <button class="btn btn-secondary" onclick="fixMissingSpreadsFromESPN()">🩹 Fix Missing/NaN Spreads (ESPN)</button>
+      <button class="btn btn-secondary" onclick="revertAllScores()">↩️ Revert All Scored Games</button>
+      <button class="btn btn-secondary" onclick="clearAllLocksAndScores()">🧹 Clear All Locks &amp; Scores</button>
+      <button class="btn btn-secondary" onclick="scoreAllGames()">⚡ Calculate All Scores</button>
       <button class="btn btn-secondary" onclick="exportScores()">📥 Export Scores (CSV)</button>
       <div style="margin-left:auto;font-size:13px;color:#666;">
         <span id="scoredCount">0</span> of <span id="finalCount">0</span> finished games scored
       </div>
     </div>
+    <div id="scoreSyncStatus" style="font-size:13px;color:#666;margin:-8px 0 16px;"></div>
+    <div id="spreadFixStatus" style="font-size:13px;color:#666;margin:-8px 0 16px;"></div>
 
     <!-- Score Entry Table -->
     <div style="max-height:420px;overflow-y:auto;border:1px solid #e0e0e0;border-radius:8px;margin-bottom:28px;">
@@ -675,6 +961,21 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
           <tr><td colspan="7" style="text-align:center;color:#999;">Lock games first to enable score entry</td></tr>
         </tbody>
       </table>
+    </div>
+
+    <!-- Games Missing a Spread — a dedicated spot for games ESPN never
+         gave a usable line for, so the score and spread can both be set
+         by hand in one place instead of hunting across the Spreads and
+         Score tables separately. -->
+    <div style="background:#fff5f5;border-left:4px solid #c0392b;border-radius:8px;padding:18px 20px;margin-bottom:28px;">
+      <h3 style="margin-bottom:6px;color:#c0392b;">⚠️ Games Missing a Spread</h3>
+      <p style="color:#444;font-size:13px;line-height:1.7;margin-bottom:14px;">
+        ESPN never had a usable line for these, so there's no real spread to
+        work from — enter the score if you know it (optional), then click
+        whichever team won. That locks it as a pick'em and scores the game
+        immediately.
+      </p>
+      <div id="needsSpreadList" style="display:flex;flex-direction:column;gap:12px;"></div>
     </div>
 
     <!-- Player Results Table -->
@@ -739,19 +1040,251 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
       </form>
     </div>
   </div>
-  
+
+  <!-- Player Pick Detail Modal -->
+  <div class="modal" id="playerDetailModal">
+    <div class="modal-content" style="max-width:640px;">
+      <h2 id="playerDetailTitle">Player</h2>
+      <div style="overflow-x:auto;">
+        <table class="games-table">
+          <thead>
+            <tr>
+              <th>Game</th>
+              <th>Pick</th>
+              <th>Spread</th>
+              <th>Score</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody id="playerDetailBody"></tbody>
+        </table>
+      </div>
+      <div style="margin-top:20px;">
+        <button type="button" class="btn btn-secondary" style="width:100%;" onclick="closePlayerDetailModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Player Picks Modal -->
+  <div class="modal" id="editPicksModal">
+    <div class="modal-content" style="max-width:640px;">
+      <h2 id="editPicksTitle">Edit Picks</h2>
+      <p style="color:#666;font-size:13px;margin:-10px 0 14px;">
+        Every game loaded for this week, including ones already started or over —
+        click a team to set the pick, click the same team again (or ✕) to remove it.
+        This bypasses the normal pick-lock, for entering picks on a player's behalf.
+      </p>
+      <div id="editPicksCount" style="font-size:13px;font-weight:600;color:#666;margin-bottom:10px;"></div>
+      <div id="editPicksGamesList" style="max-height:50vh;overflow-y:auto;"></div>
+      <div style="display:flex;gap:10px;margin-top:20px;">
+        <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveEditedPicks()">Save Picks</button>
+        <button type="button" class="btn btn-secondary" onclick="closeEditPicksModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submitted Picks Tab -->
+  <div class="tab-content" data-content="picks">
+
+    <!-- Coin: the baseline player -->
+    <div style="background:#fff8e1;border-left:4px solid #f5c518;border-radius:8px;padding:20px;margin-bottom:24px;">
+      <h3 style="margin-bottom:6px;">🪙 Coin's Picks</h3>
+      <p style="color:#444;font-size:14px;line-height:1.8;margin-bottom:14px;">
+        Coin is the league's baseline: 10 random NFL games, each decided by a coin
+        flip — heads picks the home team, tails picks the away team. Flip once
+        games are loaded for the week. Flipping again adds more games to Coin's
+        picks rather than replacing what's already there, same as if a player
+        made more picks by hand.
+      </p>
+      <button class="btn btn-primary" onclick="flipCoinPicks()">
+        <span id="coinFlipIcon">🪙</span> Flip Coin's Picks for This Week
+      </button>
+      <div id="coinFlipStatus" style="margin-top:10px;font-size:13px;color:#666;"></div>
+      <div id="coinFlipResult" style="margin-top:14px;"></div>
+    </div>
+
+    <div style="background:#f0f4ff;border-left:4px solid #667eea;border-radius:8px;padding:20px;margin-bottom:24px;">
+      <h3 style="margin-bottom:6px;">📬 Who's picked so far — <span id="submittedWeekLabel">this week</span></h3>
+      <p style="color:#444;font-size:14px;line-height:1.8;">
+        Every player's picks for the newest week of games loaded. Earlier weeks are still stored — they are just not shown here. Refreshes automatically when you open this tab.
+      </p>
+      <p id="submittedPriorNote" style="color:#666;font-size:13px;margin-top:4px;"></p>
+    </div>
+    <div class="controls" style="margin-bottom:16px;">
+      <button class="btn btn-primary" onclick="renderSubmittedPicks()">🔄 Refresh</button>
+      <div style="margin-left:auto;font-size:13px;color:#666;">
+        <span id="submittedCount">0</span> of <span id="rosterCount">0</span> players have submitted picks
+      </div>
+    </div>
+    <div id="submittedPicksList"></div>
+
+    <!-- Divider -->
+    <div style="border-top:1px solid #e0e0e0; margin:36px 0;"></div>
+
+    <!-- Week rollover -->
+    <div style="background:#f0fdf4;border-left:4px solid #00c48c;border-radius:8px;padding:20px;margin-bottom:20px;">
+      <h3 style="margin-bottom:6px;">💾 Save &amp; Clear This Week</h3>
+      <p style="color:#444;font-size:14px;line-height:1.8;margin-bottom:14px;">
+        End-of-week ritual, once this week's games are all scored: archives the
+        currently loaded games and everyone's picks for them under a saved
+        record, then clears just those picks so next week starts at 0/10 for
+        every player. Season standings still count archived weeks — they're
+        read back in from the archive, nothing is lost.
+      </p>
+      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+        <label style="font-weight:500; font-size:14px;">Label this week:</label>
+        <input type="text" id="archiveWeekLabel" placeholder="e.g. 2026-week1" style="padding:8px 12px; border:1px solid #ddd; border-radius:6px; font-size:14px; width:180px;">
+        <button class="btn btn-primary" onclick="saveAndClearWeek()">💾 Save &amp; Clear This Week</button>
+      </div>
+      <div id="archiveStatus" style="margin-top:10px;font-size:13px;color:#666;"></div>
+    </div>
+
+    <div style="background:#fff5f5;border-left:4px solid #c0392b;border-radius:8px;padding:20px;">
+      <h3 style="margin-bottom:6px;color:#c0392b;">🗑️ Clear All Picks (no archive)</h3>
+      <p style="color:#444;font-size:14px;line-height:1.8;margin-bottom:14px;">
+        Immediately wipes every player's picks with nothing saved first. For
+        clearing out pre-season test picks before Week 1 — not for use once
+        the season is live, since anything here is gone for good. Use
+        "Save &amp; Clear This Week" above for the normal weekly reset instead.
+      </p>
+      <button class="btn btn-secondary" style="color:#c0392b;border-color:#c0392b;" onclick="clearAllPicks()">🗑️ Clear All Picks</button>
+    </div>
+  </div>
+
+  <!-- Email Results Tab -->
+  <div class="tab-content" data-content="email">
+    <div class="panel-header" style="margin-bottom:20px;">
+      <h2>📧 Email the Players</h2>
+      <p style="color:#666;font-size:14px;">Announce a new week, or send the results once it is done</p>
+    </div>
+
+    <div style="margin-bottom:20px;">
+      <label style="display:block; margin-bottom:8px; font-weight:600;">Email Recipients:</label>
+      <div style="display:flex; gap:10px; align-items:flex-start;">
+        <input type="text" id="emailRecipients"
+               placeholder="player1@email.com, player2@email.com, ..."
+               style="flex:1; padding:10px; border:1px solid #ddd; border-radius:6px; font-size:14px;">
+        <button onclick="fillAllEmails()"
+                style="background:#667eea; color:white; border:none; padding:10px 20px; border-radius:6px; font-size:14px; font-weight:600; cursor:pointer; white-space:nowrap;">
+          📋 Fill All Players
+        </button>
+      </div>
+      <p style="font-size:12px; color:#666; margin-top:6px;">Click "Fill All Players" to auto-fill all email addresses</p>
+    </div>
+
+    <div style="margin-bottom:20px;">
+      <label style="display:block; margin-bottom:8px; font-weight:600;">Week Number:</label>
+      <input type="number" id="emailWeek" value="8" min="1" max="18"
+             style="width:150px; padding:10px; border:1px solid #ddd; border-radius:6px; font-size:14px;">
+    </div>
+
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <button onclick="generatePicksLiveEmail()"
+              style="background:#00c48c; color:white; border:none; padding:12px 24px; border-radius:8px; font-size:15px; font-weight:600; cursor:pointer;">
+        📣 Generate "Picks Are Live"
+      </button>
+      <button onclick="generateWeeklyEmail()"
+              style="background:#667eea; color:white; border:none; padding:12px 24px; border-radius:8px; font-size:15px; font-weight:600; cursor:pointer;">
+        📧 Generate Week Results
+      </button>
+    </div>
+    <p style="font-size:12px; color:#666; margin-top:8px;">
+      Send the green one at the start of a week, once the slate is imported. Send the blue one after the games are scored.
+    </p>
+
+    <div id="emailPreview" style="margin-top:30px; padding:20px; background:#f9f9f9; border-radius:8px; display:none;">
+      <h3 style="margin-bottom:15px;">Email Preview:</h3>
+      <div id="emailContent" style="background:white; padding:20px; border-radius:6px; font-family:Arial,sans-serif; line-height:1.6;">
+      </div>
+      <div style="margin-top:20px; display:flex; gap:12px;">
+        <button onclick="copyEmailHTML()"
+                style="background:#00c48c; color:white; border:none; padding:12px 24px; border-radius:8px; font-size:15px; font-weight:600; cursor:pointer;">
+          📋 Copy HTML Email
+        </button>
+        <button onclick="copyPlainText()"
+                style="background:#667eea; color:white; border:none; padding:12px 24px; border-radius:8px; font-size:15px; font-weight:600; cursor:pointer;">
+          📝 Copy Plain Text
+        </button>
+      </div>
+      <p style="font-size:13px; color:#666; margin-top:12px;">
+        Click "Copy HTML Email" then paste into Gmail/Outlook compose window for beautiful formatting
+      </p>
+    </div>
+  </div>
+
+  </div><!-- /#mainContainer - the Scores tab and the Add/Edit Game modal used
+             to close the container early and sit as body-level siblings after
+             it (unstyled, and not covered by the admin access gate). Moved
+             here, alongside the new Picks/Email tabs, so everything nests
+             inside the container correctly. -->
+
   <script>
     // In-memory database (will be replaced with Firebase/Supabase)
     let games = [];
     let currentEditingGame = null;
-    
+
+    // ─── Admin Access Gate ───────────────────────────────────────────────
+    // Not real security (the code lives in this file, readable by anyone
+    // who views source) — just a deterrent so family members don't
+    // stumble into the admin panel. Deliberately not remembered anywhere
+    // (no localStorage/sessionStorage) — the code is required on every
+    // single visit, every reload.
+    const ADMIN_GATE_CODE = '4949';
+    let gateValue = '';
+
+    function renderGateDots() {
+      document.querySelectorAll('.gate-dot').forEach((dot, i) => {
+        dot.textContent = gateValue[i] || '';
+        dot.classList.toggle('filled', !!gateValue[i]);
+      });
+    }
+
+    function gateKeyPress(digit) {
+      if (gateValue.length >= 4) return;
+      gateValue += digit;
+      document.getElementById('gateError').textContent = '';
+      renderGateDots();
+      if (gateValue.length === 4) setTimeout(checkGateCode, 150);
+    }
+
+    function gateBackspace() {
+      gateValue = gateValue.slice(0, -1);
+      renderGateDots();
+    }
+
+    function gateClear() {
+      gateValue = '';
+      renderGateDots();
+    }
+
+    function checkGateCode() {
+      if (gateValue === ADMIN_GATE_CODE) {
+        document.documentElement.classList.add('dlc-admin-unlocked');
+      } else {
+        document.getElementById('gateError').textContent = 'Wrong code — try again';
+        const card = document.querySelector('.gate-card');
+        card.classList.add('shake');
+        setTimeout(() => card.classList.remove('shake'), 400);
+        gateValue = '';
+        setTimeout(renderGateDots, 250);
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (document.documentElement.classList.contains('dlc-admin-unlocked')) return;
+      if (/^[0-9]$/.test(e.key)) gateKeyPress(e.key);
+      else if (e.key === 'Backspace') gateBackspace();
+    });
+
     // Initialize
     document.addEventListener('DOMContentLoaded', async () => {
       setupTabs();
       setupDragDrop();
+      initESPNDateDefaults();
       loadGames();
       updateStats();
-      
+      initEmailWeekDefault();
+
       // Auto-refresh every 5 minutes
       setInterval(() => {
         if (document.visibilityState === 'visible') {
@@ -773,13 +1306,20 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
           document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
           document.querySelector(`[data-content="${tabName}"]`).classList.add('active');
           if (tabName === 'scores') renderScoresTab();
+          if (tabName === 'picks') renderSubmittedPicks();
         });
       });
     }
     
     function setupDragDrop() {
       const uploadArea = document.getElementById('uploadArea');
-      
+      // No element with this id currently exists in the page (the CSV
+      // drag-drop area it once wired up is gone) - bail out instead of
+      // throwing, which used to silently abort the rest of the
+      // DOMContentLoaded handler (loadGames(), updateStats(),
+      // initESPNDateDefaults()) every single time the page loaded.
+      if (!uploadArea) return;
+
       ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
         uploadArea.addEventListener(eventName, preventDefaults, false);
       });
@@ -810,6 +1350,16 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
       });
     }
     
+    // 'nfl' / 'NFL' -> 'NFL'; 'cfb' / 'CFB' / 'fbs' -> 'FBS'. Anything else is
+    // passed through untouched so an unexpected label stays visible rather
+    // than being silently reclassified.
+    function normaliseLeague(league) {
+      const key = String(league || '').trim().toLowerCase();
+      if (key === 'nfl') return 'NFL';
+      if (key === 'cfb' || key === 'fbs') return 'FBS';
+      return league;
+    }
+
     async function loadGames() {
       // Try Firebase first
       try {
@@ -838,7 +1388,27 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
         games = WEEK8_GAMES.map(g => ({...g, spreadLastUpdated: new Date().toISOString()}));
         await saveGames();
       }
-      
+
+      // Repair the league label on the way in. The panel and the picks page
+      // both compare against the exact strings 'NFL' and 'FBS', while ESPN's
+      // own league keys are 'nfl' and 'cfb'. A game stored with the raw key
+      // counts as neither, so it vanishes from every league filter and from
+      // the NFL/FBS totals while still showing up in the full list. Fixing it
+      // here means the stored value is corrected the next time games are
+      // saved, without anyone editing the database by hand.
+      let relabelled = 0;
+      games = games.map(g => {
+        if (!g || !g.league) return g;
+        const fixed = normaliseLeague(g.league);
+        if (fixed === g.league) return g;
+        relabelled++;
+        return { ...g, league: fixed };
+      });
+      if (relabelled > 0) {
+        console.log(`Normalised the league label on ${relabelled} game(s).`);
+        await saveGames();
+      }
+
       updateStats();
       renderGamesTable();
       renderSpreadsTable();
@@ -858,12 +1428,26 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
         }
       }
     }
-    
+
+    async function clearAllGames() {
+      if (!confirm(`This deletes all ${games.length} games currently loaded (from any past testing or old weeks). Picks and player data are NOT touched. Continue?`)) return;
+      if (!confirm('Really clear all games? This cannot be undone.')) return;
+
+      games = [];
+      await saveGames();
+      localStorage.removeItem('dlc_games');
+      updateStats();
+      renderGamesTable();
+      renderSpreadsTable();
+      renderUpcomingGames();
+      showAlert('✅ All games cleared. Load Week 1 fresh from the "Load New Week" tab.', 'success');
+    }
+
     function updateStats() {
       const nfl = games.filter(g => g.league === 'NFL').length;
       const fbs = games.filter(g => g.league === 'FBS').length;
       const live = games.filter(g => g.status === 'live').length;
-      const locked = games.filter(g => g.finalSpread !== null).length;
+      const locked = games.filter(g => isValidSpread(g.finalSpread)).length;
       
       document.getElementById('totalGames').textContent = games.length;
       document.getElementById('nflGames').textContent = nfl;
@@ -899,20 +1483,25 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
     
     function renderSpreadsTable() {
       const tbody = document.getElementById('spreadsTableBody');
-      const scheduled = games.filter(g => g.status === 'scheduled');
+      // Not just "scheduled" — a game can load with its real score but no
+      // spread (ESPN had no line to lock at score-load time), and it
+      // still needs to show up here so the admin can type one in and
+      // lock it by hand. Anything not yet locked belongs in this list
+      // regardless of status.
+      const scheduled = games.filter(g => !isValidSpread(g.finalSpread));
       
       tbody.innerHTML = scheduled.map(game => `
         <tr>
           <td><span class="league-badge league-${game.league.toLowerCase()}">${game.league}</span></td>
-          <td class="matchup">${game.awayTeam} @ ${game.homeTeam}</td>
+          <td class="matchup">${game.awayTeam} @ ${game.homeTeam}${game.status === 'final' ? ' <span style="color:#00c48c;font-weight:600;">(Final' + (isValidScore(game.homeScore) ? `: ${game.awayScore}-${game.homeScore}` : '') + ')</span>' : ''}</td>
           <td class="game-time">${formatGameTime(game.gameTime)}</td>
-          <td><span class="spread-value">${formatSpread(game.currentSpread)}</span></td>
+          <td><span class="spread-value">${isValidSpread(game.currentSpread) ? formatSpread(game.currentSpread) : '—'}</span></td>
           <td>
-            <input 
-              type="number" 
-              step="0.5" 
-              class="spread-input" 
-              value="${game.currentSpread}"
+            <input
+              type="number"
+              step="0.5"
+              class="spread-input"
+              value="${isValidSpread(game.currentSpread) ? game.currentSpread : ''}"
               onchange="updateGameSpread('${game.id}', this.value)"
             >
           </td>
@@ -989,6 +1578,28 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
       });
     }
     
+    // A spread field counts as "set" only if it's a real number — null and
+    // undefined both mean "never set", and old bad data can also leave it
+    // as literal NaN. Plain "!== null" checks scattered through this file
+    // let both undefined and NaN slip past as if they were valid, which is
+    // exactly how an already-final game with a corrupted finalSpread kept
+    // getting treated as scored and handing every pick on it an automatic
+    // loss (NaN comparisons are always false, so scorePickResult falls
+    // through to its LOSS branch no matter what was actually picked).
+    function isValidSpread(v) {
+      return v !== null && v !== undefined && !Number.isNaN(v);
+    }
+
+    // Same reasoning as isValidSpread(), applied to homeScore/awayScore.
+    // "!== null" checks on these let a game that never started (score
+    // undefined, not null) get treated as if it had a real score — that's
+    // how a not-yet-played game could get swept up in the ESPN spread
+    // repair's re-lock pass and end up looking scored before it even
+    // kicked off.
+    function isValidScore(v) {
+      return v !== null && v !== undefined && !Number.isNaN(v);
+    }
+
     function formatSpread(spread) {
       return spread > 0 ? `+${spread}` : spread;
     }
@@ -1051,7 +1662,9 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
     function updateGameSpread(gameId, newSpread) {
       const game = games.find(g => g.id === gameId);
       if (game) {
-        game.currentSpread = parseFloat(newSpread);
+        // Same "blank means no line yet, not NaN" handling as saveGame().
+        const parsed = parseFloat(newSpread);
+        game.currentSpread = Number.isNaN(parsed) ? null : parsed;
         game.spreadLastUpdated = new Date().toISOString();
         saveGames();
       }
@@ -1060,15 +1673,25 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
     function toggleLock(gameId) {
       const game = games.find(g => g.id === gameId);
       if (game) {
-        if (game.finalSpread === null) {
+        if (!isValidSpread(game.finalSpread)) {
           // Lock it
+          if (!isValidSpread(game.currentSpread)) {
+            showAlert(`Can't lock ${game.homeTeam} vs ${game.awayTeam} — no spread set yet.`, 'error');
+            return;
+          }
           game.finalSpread = game.currentSpread;
-          game.status = 'live';
+          // A game already final (loaded with its real score but no
+          // spread to lock at the time) stays final — only bump a
+          // still-unplayed game to "live" so locking doesn't demote an
+          // already-finished game back to in-progress.
+          if (game.status !== 'final') game.status = 'live';
           showAlert(`Locked ${game.homeTeam} vs ${game.awayTeam} at ${formatSpread(game.finalSpread)}`, 'success');
         } else {
           // Unlock it
           game.finalSpread = null;
-          game.status = 'scheduled';
+          // Same reasoning in reverse — don't un-final a genuinely
+          // finished game just because its lock got removed.
+          if (game.status !== 'final') game.status = 'scheduled';
           showAlert(`Unlocked ${game.homeTeam} vs ${game.awayTeam}`, 'success');
         }
         saveGames();
@@ -1102,7 +1725,11 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
       
       games.forEach(game => {
         const gameTime = new Date(game.gameTime);
-        if (game.status === 'scheduled' && gameTime <= now) {
+        // Skip games that kicked off with a NaN spread (old bad data) -
+        // locking those in would let a NaN finalSpread reach scoring later.
+        // A genuinely missing (null) spread is fine to lock as null; it's
+        // just excluded from scoring the same way it already is elsewhere.
+        if (game.status === 'scheduled' && gameTime <= now && !Number.isNaN(game.currentSpread)) {
           game.finalSpread = game.currentSpread;
           game.status = 'live';
           locked++;
@@ -1148,13 +1775,17 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
     
     function saveGame(event) {
       event.preventDefault();
-      
+
+      // A blank spread field means "no line posted yet", not zero -
+      // parseFloat('') is NaN, and storing that literally shows as
+      // "+NaN"/"-NaN" on the picks page instead of "no line yet".
+      const spreadInput = parseFloat(document.getElementById('gameSpread').value);
       const gameData = {
         league: document.getElementById('gameLeague').value,
         awayTeam: document.getElementById('awayTeam').value,
         homeTeam: document.getElementById('homeTeam').value,
         gameTime: new Date(document.getElementById('gameTime').value).toISOString(),
-        currentSpread: parseFloat(document.getElementById('gameSpread').value)
+        currentSpread: Number.isNaN(spreadInput) ? null : spreadInput
       };
       
       if (currentEditingGame) {
@@ -1241,18 +1872,562 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
 
     // ─── Scoring Engine ──────────────────────────────────────────────────────
 
+    // ─── Submitted Picks ────────────────────────────────────────────────────
+
+    // ─── Coin (baseline auto-picker) ────────────────────────────────────────
+
+    async function flipCoinPicks() {
+      const statusEl = document.getElementById('coinFlipStatus');
+      const icon = document.getElementById('coinFlipIcon');
+      icon.classList.remove('coin-flipping');
+      void icon.offsetWidth; // restart the animation if clicked again
+      icon.classList.add('coin-flipping');
+
+      // Re-fetch rather than trusting the in-memory `games` - this page
+      // only loads games once at page-open with no live sync, so if games
+      // were imported/cleared in another tab (or a while ago in this one)
+      // this could otherwise be working off a stale copy.
+      statusEl.textContent = '⏳ Loading current games...';
+      try {
+        const freshGames = await DLC_DB.loadGames();
+        if (freshGames && freshGames.length > 0) {
+          games = freshGames;
+          updateStats();
+          renderGamesTable();
+          renderSpreadsTable();
+          renderUpcomingGames();
+        }
+      } catch (e) {
+        console.warn('Could not refresh games before flipping Coin, using in-memory copy:', e);
+      }
+
+      const now = new Date();
+      const nflGames = games.filter(g => g.league === 'NFL');
+      const eligible = nflGames.filter(g =>
+        g.status !== 'live' && g.status !== 'final' &&
+        new Date(g.gameTime) > now
+      );
+
+      if (eligible.length === 0) {
+        statusEl.textContent = nflGames.length === 0
+          ? '⚠️ No NFL games loaded at all - load this week\'s games first.'
+          : `⚠️ ${nflGames.length} NFL game(s) loaded, but none are upcoming (already live/final, or their kickoff time has passed - old games from a previous week still loaded?). Clear old games and load the current week first.`;
+        return;
+      }
+
+      // Pick up to 10 distinct random NFL games from this week's slate.
+      const shuffled = [...eligible].sort(() => Math.random() - 0.5);
+      const chosen = shuffled.slice(0, Math.min(10, shuffled.length));
+
+      // Load Coin's existing picks first and merge in — same as a human
+      // player, whose picks accumulate across weeks rather than getting
+      // wiped each time they pick more games.
+      let existingPicks = {};
+      try {
+        existingPicks = await DLC_DB.loadAllPlayerPicks().then(all => all['Coin'] || {});
+      } catch (e) {
+        console.warn('Could not load Coin\'s existing picks, starting fresh:', e);
+      }
+
+      const coinPicks = { ...existingPicks };
+      const flipLog = [];
+
+      for (const game of chosen) {
+        const isHeads = Math.random() < 0.5; // heads = home, tails = away
+        const homeFavored = game.currentSpread <= 0;
+        const pickedHome = isHeads;
+        const pickedFavorite = pickedHome ? homeFavored : !homeFavored;
+        const spreadMag = Math.abs(game.currentSpread || 0);
+        const side = pickedFavorite ? 'favorite' : 'underdog';
+        const spread = pickedFavorite ? -spreadMag : spreadMag;
+        const team = pickedHome ? game.homeTeam : game.awayTeam;
+
+        coinPicks[game.id] = { team, spread, side, pickedAt: new Date().toISOString(), gameId: game.id };
+        flipLog.push({ game, isHeads, team });
+      }
+
+      try {
+        await DLC_DB.savePlayerPicks('Coin', coinPicks);
+      } catch (e) {
+        console.error('Failed to save Coin\'s picks:', e);
+        statusEl.textContent = '❌ Failed to save Coin\'s picks — try again.';
+        return;
+      }
+
+      statusEl.textContent = `✅ Coin's picks are set for ${chosen.length} game${chosen.length !== 1 ? 's' : ''}. Scores automatically like any other player once you enter final scores.`;
+
+      document.getElementById('coinFlipResult').innerHTML = `
+        <div style="max-height:280px;overflow-y:auto;border:1px solid #e0e0e0;border-radius:8px;">
+          <table style="width:100%;border-collapse:collapse;">
+            <thead><tr style="background:#fafafa;">
+              <th style="padding:8px 12px;text-align:left;font-size:12px;color:#666;">Matchup</th>
+              <th style="padding:8px 12px;text-align:left;font-size:12px;color:#666;">Flip</th>
+              <th style="padding:8px 12px;text-align:left;font-size:12px;color:#666;">Coin picks</th>
+            </tr></thead>
+            <tbody>
+              ${flipLog.map(({ game, isHeads, team }) => `
+                <tr>
+                  <td style="padding:8px 12px;font-size:13px;">${game.awayAbbr} @ ${game.homeAbbr}</td>
+                  <td style="padding:8px 12px;font-size:13px;">${isHeads ? '🪙 Heads (Home)' : '🪙 Tails (Away)'}</td>
+                  <td style="padding:8px 12px;font-size:13px;font-weight:600;">${team}</td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>`;
+
+      renderSubmittedPicks();
+    }
+
+    // ─── Week rollover: archive + clear, or clear outright ─────────────────
+
+    function defaultWeekLabel() {
+      const season = games[0]?.season || new Date().getFullYear();
+      const week = games[0]?.week ?? '?';
+      return `${season}-week${week}`;
+    }
+
+    async function saveAndClearWeek() {
+      const statusEl = document.getElementById('archiveStatus');
+      const labelInput = document.getElementById('archiveWeekLabel');
+      const label = (labelInput.value || defaultWeekLabel()).trim().replace(/[.#$/\[\]]/g, '-');
+
+      if (games.length === 0) {
+        statusEl.textContent = '⚠️ No games currently loaded — nothing to archive.';
+        return;
+      }
+      if (!confirm(`Archive ${games.length} games and everyone's picks for them as "${label}", then clear those picks so next week starts fresh?`)) return;
+
+      statusEl.textContent = '⏳ Archiving...';
+
+      let allPicks = {};
+      try {
+        allPicks = await DLC_DB.loadAllPlayerPicks();
+      } catch (e) {
+        console.error('Failed to load picks for archiving:', e);
+        statusEl.textContent = '❌ Could not load picks — nothing was archived or cleared.';
+        return;
+      }
+
+      const currentIds = new Set(games.map(g => g.id));
+      const archivedPicks = {};
+      const remainingPicksByPlayer = {};
+
+      for (const [player, picks] of Object.entries(allPicks)) {
+        const thisWeek = {};
+        const rest = {};
+        for (const [gameId, pick] of Object.entries(picks || {})) {
+          if (currentIds.has(gameId)) thisWeek[gameId] = pick;
+          else rest[gameId] = pick;
+        }
+        if (Object.keys(thisWeek).length > 0) archivedPicks[player] = thisWeek;
+        remainingPicksByPlayer[player] = rest;
+      }
+
+      const snapshot = {
+        weekLabel: label,
+        archivedAt: new Date().toISOString(),
+        games,
+        picks: archivedPicks
+      };
+
+      try {
+        await DLC_DB.saveWeekArchive(label, snapshot);
+      } catch (e) {
+        console.error('Failed to save archive:', e);
+        statusEl.textContent = '❌ Archiving failed — nothing was cleared, your live picks are untouched.';
+        return;
+      }
+
+      // Only clear picks for players who actually had picks for this
+      // week's games; leave everyone else's data alone.
+      try {
+        await Promise.all(
+          Object.entries(remainingPicksByPlayer)
+            .filter(([player]) => archivedPicks[player])
+            .map(([player, rest]) => DLC_DB.savePlayerPicks(player, rest))
+        );
+      } catch (e) {
+        console.error('Archived successfully, but failed to clear live picks:', e);
+        statusEl.textContent = `⚠️ Archived as "${label}", but clearing the live picks failed — try again or clear manually.`;
+        return;
+      }
+
+      statusEl.textContent = `✅ Archived as "${label}" and cleared picks for ${Object.keys(archivedPicks).length} player(s). Next week starts at 0/10.`;
+      labelInput.value = '';
+      renderSubmittedPicks();
+    }
+
+    async function clearAllPicks() {
+      if (!confirm('This deletes every player\'s picks right now with nothing saved first. Only use this for clearing out pre-season test picks - once the season is live, use "Save & Clear This Week" instead so points aren\'t lost. Continue?')) return;
+      if (!confirm('Really clear all picks? This cannot be undone.')) return;
+
+      let allPicks = {};
+      try {
+        allPicks = await DLC_DB.loadAllPlayerPicks();
+      } catch (e) {
+        console.error('Failed to load picks:', e);
+        showAlert('Could not load picks to clear.', 'error');
+        return;
+      }
+
+      try {
+        await Promise.all(Object.keys(allPicks).map(player => DLC_DB.savePlayerPicks(player, {})));
+      } catch (e) {
+        console.error('Failed to clear picks:', e);
+        showAlert('Failed to clear all picks — some may remain.', 'error');
+        return;
+      }
+
+      showAlert('✅ All picks cleared.', 'success');
+      renderSubmittedPicks();
+    }
+
+    async function renderSubmittedPicks() {
+      const container = document.getElementById('submittedPicksList');
+      container.innerHTML = '<p style="color:#999;">Loading...</p>';
+
+      let allPicks = {};
+      try {
+        allPicks = await DLC_DB.loadAllPlayerPicks();
+      } catch (e) {
+        console.error('Failed to load picks:', e);
+        container.innerHTML = '<p style="color:#c00;">Failed to load picks from Firebase.</p>';
+        return;
+      }
+
+      const roster = typeof PLAYER_EMAILS !== 'undefined' ? Object.keys(PLAYER_EMAILS) : Object.keys(allPicks);
+
+      // Picks are stored flat, keyed by game id, with no week of their own, so
+      // this tab used to list every pick a player had ever made — last week's
+      // alongside this week's, with no way to tell which was which. Scope the
+      // view to the newest week's game ids instead. Nothing is deleted: older
+      // picks stay in the database and simply are not drawn here, which is the
+      // opposite of what "Clear All Picks" would do.
+      const weeksLoaded = games.map(g => g.week).filter(Number.isFinite);
+      const currentWeek = weeksLoaded.length ? Math.max(...weeksLoaded) : null;
+      const weekGameIds = new Set(
+        games.filter(g => currentWeek === null || g.week === currentWeek).map(g => String(g.id))
+      );
+      const inCurrentWeek = (gameId) => weekGameIds.has(String(gameId));
+
+      const weekLabelEl = document.getElementById('submittedWeekLabel');
+      if (weekLabelEl) weekLabelEl.textContent = currentWeek !== null ? `Week ${currentWeek}` : 'this week';
+
+      const priorCount = roster.reduce((n, name) =>
+        n + Object.keys(allPicks[name] || {}).filter(id => !inCurrentWeek(id)).length, 0);
+      const priorNoteEl = document.getElementById('submittedPriorNote');
+      if (priorNoteEl) {
+        priorNoteEl.textContent = priorCount > 0
+          ? `${priorCount} pick${priorCount === 1 ? '' : 's'} from earlier weeks are stored and hidden from this list.`
+          : '';
+      }
+
+      const submitted = roster.filter(name =>
+        Object.keys(allPicks[name] || {}).some(inCurrentWeek));
+      document.getElementById('submittedCount').textContent = submitted.length;
+      document.getElementById('rosterCount').textContent = roster.length;
+
+      container.innerHTML = roster.map(name => {
+        const playerPicks = allPicks[name] || {};
+        const pickIds = Object.keys(playerPicks)
+          .filter(inCurrentWeek)
+          .sort((a, b) => {
+            const ga = games.find(g => g.id === a), gb = games.find(g => g.id === b);
+            return (ga ? new Date(ga.gameTime) : 0) - (gb ? new Date(gb.gameTime) : 0);
+          });
+        const count = pickIds.length;
+
+        const rows = pickIds.map(gameId => {
+          const p = playerPicks[gameId];
+          const game = games.find(g => g.id === gameId);
+          const matchup = game ? `${game.awayAbbr} @ ${game.homeAbbr}` : gameId;
+          const spreadNum = Number(p.spread);
+          const spreadLabel = spreadNum > 0 ? `+${spreadNum}` : `${spreadNum}`;
+          return `<tr>
+            <td style="padding:6px 10px;font-size:13px;color:#666;">${matchup}</td>
+            <td style="padding:6px 10px;font-size:13px;font-weight:600;">${p.team}</td>
+            <td style="padding:6px 10px;font-size:13px;color:${p.side === 'favorite' ? '#e53e3e' : '#00c48c'};">${spreadLabel}</td>
+          </tr>`;
+        }).join('');
+
+        return `
+          <div style="border:1px solid #e0e0e0;border-radius:8px;margin-bottom:14px;overflow:hidden;">
+            <div style="padding:12px 16px;background:${count > 0 ? '#f0fdf9' : '#fafafa'};display:flex;justify-content:space-between;align-items:center;gap:12px;">
+              <strong>${name}</strong>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <span style="font-size:13px;color:${count >= 10 ? '#00c48c' : '#999'};font-weight:600;">${count} / 10 picks</span>
+                <button onclick="openEditPicksModal('${name}')" style="background:none;border:1px solid #667eea;color:#667eea;border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;">✏️ Edit</button>
+                ${count > 0 ? `<button onclick="clearPlayerPicks('${name}')" style="background:none;border:1px solid #c0392b;color:#c0392b;border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;">🗑️ Clear</button>` : ''}
+              </div>
+            </div>
+            ${count > 0 ? `
+            <table style="width:100%;border-collapse:collapse;">
+              <tbody>${rows}</tbody>
+            </table>` : `<div style="padding:12px 16px;color:#999;font-size:13px;">No picks submitted yet</div>`}
+          </div>`;
+      }).join('');
+    }
+
+    async function clearPlayerPicks(player) {
+      // This wipes the player's whole picks node, not just the week on screen.
+      // Since the list above now shows one week, the button would otherwise
+      // read as "clear the picks I can see" — say plainly that it is not.
+      const stored = Object.keys((await DLC_DB.loadAllPlayerPicks())[player] || {}).length;
+      if (!confirm(
+        `Clear ALL of ${player}'s picks — all ${stored} of them, every week, not just the week shown above.\n\n` +
+        `This cannot be undone. Continue?`
+      )) return;
+      try {
+        await DLC_DB.savePlayerPicks(player, {});
+        showAlert(`✅ Cleared ${player}'s picks.`, 'success');
+        renderSubmittedPicks();
+      } catch (e) {
+        console.error(`Failed to clear ${player}'s picks:`, e);
+        showAlert(`Failed to clear ${player}'s picks.`, 'error');
+      }
+    }
+
+    // Lets the admin set/change a player's picks by hand, for every game
+    // currently loaded this week — including ones already started or
+    // final. The public picks page blocks that on purpose once a game
+    // starts, but some players need picks entered for them after the
+    // fact (missed the deadline, unfamiliar with the site, etc.), and
+    // there's nothing in Firebase's rules stopping the admin panel from
+    // writing picks directly regardless of kickoff time.
+    let editingPlayer = null;
+    let editingPicks = {};
+
+    async function openEditPicksModal(player) {
+      editingPlayer = player;
+      document.getElementById('editPicksTitle').textContent = `Edit ${player}'s Picks`;
+      document.getElementById('editPicksGamesList').innerHTML = '<p style="color:#999;">Loading...</p>';
+      document.getElementById('editPicksModal').classList.add('active');
+
+      try {
+        editingPicks = await DLC_DB.loadPlayerPicks(player) || {};
+      } catch (e) {
+        console.error(`Failed to load ${player}'s picks:`, e);
+        editingPicks = {};
+      }
+
+      renderEditPicksList();
+    }
+
+    function renderEditPicksList() {
+      const list = document.getElementById('editPicksGamesList');
+
+      // The games node accumulates every week of the season, so an unfiltered
+      // list offered all ~780 games back to September and it was trivially easy
+      // to click the right team in the wrong week. Two picks were lost that way
+      // in week 12. Scope to the live week, the same Math.max rule
+      // renderSubmittedPicks() already uses.
+      const weeksLoaded = games.map(g => g.week).filter(Number.isFinite);
+      const currentWeek = weeksLoaded.length ? Math.max(...weeksLoaded) : null;
+      const weekGames = games.filter(g => currentWeek === null || g.week === currentWeek);
+      const weekGameIds = new Set(weekGames.map(g => String(g.id)));
+
+      // Count only picks on this week's games. Picks on earlier weeks stay in
+      // editingPicks and are re-saved untouched; they are simply not drawn.
+      const pickIds = Object.keys(editingPicks);
+      const thisWeekCount = pickIds.filter(id => weekGameIds.has(String(id))).length;
+      const otherWeekCount = pickIds.length - thisWeekCount;
+      document.getElementById('editPicksCount').textContent =
+        `${thisWeekCount} / 10 picks` +
+        (currentWeek !== null ? ` · Week ${currentWeek}` : '') +
+        (otherWeekCount > 0 ? ` · ${otherWeekCount} on earlier weeks, kept but not shown` : '');
+
+      if (weekGames.length === 0) {
+        list.innerHTML = '<p style="color:#999;">No games loaded for this week.</p>';
+        return;
+      }
+
+      const sorted = [...weekGames].sort((a, b) => new Date(a.gameTime) - new Date(b.gameTime));
+
+      list.innerHTML = sorted.map(game => {
+        const spread = isValidSpread(game.finalSpread) ? game.finalSpread
+                     : isValidSpread(game.currentSpread) ? game.currentSpread
+                     : null;
+        const homeFavored = spread !== null && spread < 0;
+        const spreadMag = spread !== null ? Math.abs(spread) : null;
+
+        const awayLabel = spread === null ? 'PK' : (homeFavored ? `+${spreadMag}` : `-${spreadMag}`);
+        const homeLabel = spread === null ? 'PK' : (homeFavored ? `-${spreadMag}` : `+${spreadMag}`);
+        // Numeric, signed the way every other entry path stores it: favorite
+        // negative, underdog positive. The labels above are for display only —
+        // storing them made this the one path that wrote strings ("-5.5", "PK").
+        const awayNum = spread === null ? null : (homeFavored ? spreadMag : -spreadMag);
+        const homeNum = spread === null ? null : (homeFavored ? -spreadMag : spreadMag);
+        const awaySide = homeFavored ? 'underdog' : 'favorite';
+        const homeSide = homeFavored ? 'favorite' : 'underdog';
+
+        const currentPick = editingPicks[game.id];
+        const awayPicked = currentPick && currentPick.team === game.awayTeam;
+        const homePicked = currentPick && currentPick.team === game.homeTeam;
+        const esc = (s) => s.replace(/'/g, "\\'");
+
+        return `
+          <div style="border:1px solid #e0e0e0;border-radius:8px;padding:10px 12px;margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div style="flex-basis:100%;font-size:11px;color:#999;">
+              ${new Date(game.gameTime).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}
+              ${game.status === 'final' ? ' · Final' : game.status === 'live' ? ' · Live' : ''}
+            </div>
+            <button type="button" onclick="toggleEditPick('${game.id}', '${esc(game.awayTeam)}', ${awayNum}, '${awaySide}')"
+              style="flex:1;min-width:130px;padding:8px 10px;border-radius:6px;border:2px solid ${awayPicked ? '#667eea' : '#ddd'};background:${awayPicked ? '#eef1ff' : '#fff'};font-size:13px;font-weight:600;cursor:pointer;">
+              ${game.awayTeam} <span style="color:#999;font-weight:400;">${awayLabel}</span>
+            </button>
+            <button type="button" onclick="toggleEditPick('${game.id}', '${esc(game.homeTeam)}', ${homeNum}, '${homeSide}')"
+              style="flex:1;min-width:130px;padding:8px 10px;border-radius:6px;border:2px solid ${homePicked ? '#667eea' : '#ddd'};background:${homePicked ? '#eef1ff' : '#fff'};font-size:13px;font-weight:600;cursor:pointer;">
+              ${game.homeTeam} <span style="color:#999;font-weight:400;">${homeLabel}</span>
+            </button>
+            ${currentPick ? `<button type="button" onclick="toggleEditPick('${game.id}', null)" title="Remove pick" style="padding:8px 10px;border-radius:6px;border:1px solid #c0392b;color:#c0392b;background:#fff;cursor:pointer;font-size:12px;">✕</button>` : ''}
+          </div>`;
+      }).join('');
+    }
+
+    function toggleEditPick(gameId, team, spread, side) {
+      if (team === null) {
+        delete editingPicks[gameId];
+      } else {
+        const existing = editingPicks[gameId];
+        if (existing && existing.team === team) {
+          delete editingPicks[gameId]; // clicking the already-picked team again removes it
+        } else {
+          editingPicks[gameId] = {
+            team,
+            spread: (spread === null || spread === undefined || spread === '') ? null : Number(spread),
+            side,
+            pickedAt: new Date().toISOString(),
+            gameId,
+            enteredFor: editingPlayer,
+            enteredVia: 'admin-panel'
+          };
+        }
+      }
+      renderEditPicksList();
+    }
+
+    async function saveEditedPicks() {
+      if (!editingPlayer) return;
+      try {
+        await DLC_DB.savePlayerPicks(editingPlayer, editingPicks);
+        showAlert(`✅ Saved picks for ${editingPlayer}`, 'success');
+        closeEditPicksModal();
+        renderSubmittedPicks();
+      } catch (e) {
+        console.error('Failed to save edited picks:', e);
+        showAlert(`Failed to save picks: ${e.message}`, 'error');
+      }
+    }
+
+    function closeEditPicksModal() {
+      document.getElementById('editPicksModal').classList.remove('active');
+      editingPlayer = null;
+      editingPicks = {};
+    }
+
     function renderScoresTab() {
-      const locked = games.filter(g => g.finalSpread !== null);
-      const scored = locked.filter(g => g.homeScore !== null);
+      const locked = games.filter(g => isValidSpread(g.finalSpread));
+      const scored = locked.filter(g => isValidScore(g.homeScore));
       document.getElementById('finalCount').textContent = locked.length;
       document.getElementById('scoredCount').textContent = scored.length;
       renderScoreEntryTable();
-      renderPlayerResults();
+      renderNeedsSpreadList();
+      renderPlayerResults(); // async; fills the table in once Firebase picks load
+    }
+
+    // Per-game score/spread inputs for the "Games Missing a Spread" panel,
+    // keyed by game id, so an in-progress edit survives this list
+    // re-rendering (e.g. after another game in the list gets saved).
+    const needsSpreadDraft = {};
+
+    function renderNeedsSpreadList() {
+      const container = document.getElementById('needsSpreadList');
+      const broken = games.filter(g => !isValidSpread(g.finalSpread));
+
+      if (broken.length === 0) {
+        container.innerHTML = '<p style="color:#999;font-size:13px;">None — every game has a locked spread.</p>';
+        return;
+      }
+
+      container.innerHTML = broken.map(game => {
+        const draft = needsSpreadDraft[game.id] || {};
+        const awayVal = draft.awayScore ?? (isValidScore(game.awayScore) ? game.awayScore : '');
+        const homeVal = draft.homeScore ?? (isValidScore(game.homeScore) ? game.homeScore : '');
+
+        return `
+          <div style="background:#fff;border:1px solid #f3c6c6;border-radius:8px;padding:12px 14px;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
+              <strong style="font-size:14px;">${game.awayTeam} @ ${game.homeTeam}</strong>
+              <span style="font-size:12px;color:#999;">${formatGameTime(game.gameTime)}</span>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+              <label style="font-size:12px;color:#666;">Away score
+                <input type="number" min="0" max="99" value="${awayVal}" placeholder="optional" style="width:70px;padding:5px;margin-left:4px;border:1px solid #d0d0d0;border-radius:5px;"
+                  onchange="setNeedsSpreadDraft('${game.id}', 'awayScore', this.value)">
+              </label>
+              <label style="font-size:12px;color:#666;">Home score
+                <input type="number" min="0" max="99" value="${homeVal}" placeholder="optional" style="width:70px;padding:5px;margin-left:4px;border:1px solid #d0d0d0;border-radius:5px;"
+                  onchange="setNeedsSpreadDraft('${game.id}', 'homeScore', this.value)">
+              </label>
+              <button type="button" class="btn btn-success" style="padding:8px 14px;font-size:13px;" onclick="declareWinner('${game.id}', 'away')">
+                🏆 ${game.awayTeam} Won
+              </button>
+              <button type="button" class="btn btn-success" style="padding:8px 14px;font-size:13px;" onclick="declareWinner('${game.id}', 'home')">
+                🏆 ${game.homeTeam} Won
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function setNeedsSpreadDraft(gameId, field, value) {
+      needsSpreadDraft[gameId] = { ...needsSpreadDraft[gameId], [field]: value };
+    }
+
+    // Click-and-done resolution for a game with no real spread to work
+    // from: no line was ever posted, so there's nothing to "cover" —
+    // this locks the spread at 0 (pick'em), where whoever scored more
+    // simply wins outright, and uses the scores typed in above if any
+    // were entered, or a nominal 1-0 in the winner's favor if not (so a
+    // straight-up win can be recorded without knowing the real final).
+    function declareWinner(gameId, winnerSide) {
+      const game = games.find(g => g.id === gameId);
+      if (!game) return;
+      const draft = needsSpreadDraft[gameId] || {};
+
+      const draftAway = draft.awayScore !== undefined && draft.awayScore !== '' ? parseInt(draft.awayScore) : null;
+      const draftHome = draft.homeScore !== undefined && draft.homeScore !== '' ? parseInt(draft.homeScore) : null;
+      const existingAway = isValidScore(game.awayScore) ? game.awayScore : null;
+      const existingHome = isValidScore(game.homeScore) ? game.homeScore : null;
+
+      let awayScore = draftAway ?? existingAway;
+      let homeScore = draftHome ?? existingHome;
+
+      if (!isValidScore(awayScore) || !isValidScore(homeScore)) {
+        awayScore = winnerSide === 'away' ? 1 : 0;
+        homeScore = winnerSide === 'home' ? 1 : 0;
+      }
+
+      game.currentSpread = 0;
+      game.finalSpread = 0;
+      game.spreadLastUpdated = new Date().toISOString();
+      game.awayScore = awayScore;
+      game.homeScore = homeScore;
+      game.status = 'final';
+
+      delete needsSpreadDraft[gameId];
+      saveGames();
+      updateStats();
+      renderGamesTable();
+      renderSpreadsTable();
+      renderScoresTab();
+      const winnerName = winnerSide === 'away' ? game.awayTeam : game.homeTeam;
+      showAlert(`${winnerName} marked as the winner — ${game.awayTeam} @ ${game.homeTeam} is scored`, 'success');
     }
 
     function renderScoreEntryTable() {
       const tbody = document.getElementById('scoresTableBody');
-      const locked = games.filter(g => g.finalSpread !== null)
+      const locked = games.filter(g => isValidSpread(g.finalSpread))
                           .sort((a,b) => new Date(a.gameTime) - new Date(b.gameTime));
 
       if (locked.length === 0) {
@@ -1268,7 +2443,7 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
           ? `${game.homeAbbr} -${Math.abs(spread)}`
           : `${game.awayAbbr} -${Math.abs(spread)}`;
 
-        const hasScore = game.homeScore !== null && game.awayScore !== null;
+        const hasScore = isValidScore(game.homeScore) && isValidScore(game.awayScore);
         const resultHTML = hasScore ? getGameResultBadge(game) : '<span style="color:#999;font-size:12px;">—</span>';
 
         return `
@@ -1281,27 +2456,28 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
             <td>
               <input type="number" min="0" max="99" style="width:70px;padding:5px 8px;border:1px solid #d0d0d0;border-radius:5px;font-size:13px;text-align:center;"
                 id="away-score-${game.id}"
-                value="${game.awayScore !== null ? game.awayScore : ''}"
+                value="${isValidScore(game.awayScore) ? game.awayScore : ''}"
                 placeholder="—"
                 onchange="saveGameScore('${game.id}')">
             </td>
             <td>
               <input type="number" min="0" max="99" style="width:70px;padding:5px 8px;border:1px solid #d0d0d0;border-radius:5px;font-size:13px;text-align:center;"
                 id="home-score-${game.id}"
-                value="${game.homeScore !== null ? game.homeScore : ''}"
+                value="${isValidScore(game.homeScore) ? game.homeScore : ''}"
                 placeholder="—"
                 onchange="saveGameScore('${game.id}')">
             </td>
             <td id="result-${game.id}">${resultHTML}</td>
             <td>
               <button class="btn btn-success" style="padding:5px 12px;font-size:12px;" onclick="saveGameScore('${game.id}')">Save</button>
+              ${game.status === 'final' ? `<button class="btn btn-secondary" style="padding:5px 12px;font-size:12px;margin-left:6px;" onclick="revertGameScore('${game.id}')" title="Clear the score and mark this game not-final — use if it was scored by mistake while still being played">↩️ Revert</button>` : ''}
             </td>
           </tr>`;
       }).join('');
     }
 
     function getGameResultBadge(game) {
-      if (game.homeScore === null || game.awayScore === null) return '—';
+      if (!isValidScore(game.homeScore) || !isValidScore(game.awayScore)) return '—';
       const homeMargin = game.homeScore - game.awayScore;
       const coverMargin = homeMargin + game.finalSpread;
       let badge, label;
@@ -1345,6 +2521,106 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
       showAlert(`Score saved: ${game.awayTeam} ${awayScore} - ${game.homeTeam} ${homeScore}`, 'success');
     }
 
+    // Undoes a game getting marked final by mistake (e.g. an ESPN sync
+    // matched it to the wrong event while it was still being played) —
+    // clears the score and puts status back to scheduled so it drops out
+    // of everyone's standings until it's actually over and gets scored
+    // again for real. The locked spread is left alone; only the outcome
+    // is being undone here, not when the line was captured at kickoff.
+    function revertGameScore(gameId) {
+      const game = games.find(g => g.id === gameId);
+      if (!game) return;
+      if (!confirm(`Clear the score for ${game.awayTeam} @ ${game.homeTeam} and mark it not final?`)) return;
+
+      game.homeScore = null;
+      game.awayScore = null;
+      game.status = 'scheduled';
+
+      saveGames();
+      renderScoreEntryTable();
+      renderPlayerResults();
+      updateStats();
+      showAlert(`Reverted: ${game.awayTeam} @ ${game.homeTeam} is no longer marked final`, 'success');
+    }
+
+    // Bulk version of revertGameScore() — undoes every currently-final
+    // game in one shot, for when a bad ESPN sync marked several games
+    // final while they were still being played. This clears score/status
+    // on EVERY final game, including ones that really are over, since
+    // there's no reliable way from here to tell "wrongly scored just now"
+    // apart from "correctly scored last week" — the confirm dialog shows
+    // the count so it's obvious if that's more than expected.
+    function revertAllScores() {
+      const finalGames = games.filter(g => g.status === 'final');
+      if (finalGames.length === 0) {
+        showAlert('No final games to revert', 'error');
+        return;
+      }
+      if (!confirm(`This clears the score and un-finalizes ALL ${finalGames.length} currently-final game(s) — including any that are genuinely over, since there's no way to tell them apart automatically. Locked spreads are left alone. Continue?`)) return;
+
+      for (const game of finalGames) {
+        game.homeScore = null;
+        game.awayScore = null;
+        game.status = 'scheduled';
+      }
+
+      saveGames();
+      renderScoreEntryTable();
+      renderPlayerResults();
+      updateStats();
+      showAlert(`Reverted ${finalGames.length} game(s) — none are marked final anymore`, 'success');
+    }
+
+    // Full reset, one level past revertAllScores(): that only clears
+    // score/status, leaving finalSpread untouched — which does nothing
+    // for a game whose finalSpread is itself the bad value (NaN or
+    // undefined), since a game with homeScore already cleared to null
+    // no longer counts as "scored" regardless of what finalSpread holds.
+    // This exists for the case where the corruption is visibly wider
+    // than that: every pick showing as a loss with 0 wins/pushes across
+    // the board even after a revert means finalSpread is bad on most or
+    // all currently loaded games, not just the ones that were reverted.
+    // Clears homeScore/awayScore/status AND finalSpread on every game,
+    // unlocking everything back to "scheduled, not yet locked" — but
+    // leaves currentSpread alone, so the open line isn't lost and the
+    // Spreads tab can re-lock (or "Fix Missing/NaN Spreads" can re-fetch)
+    // from a clean state.
+    function clearAllLocksAndScores() {
+      if (games.length === 0) {
+        showAlert('No games loaded', 'error');
+        return;
+      }
+      if (!confirm(`This clears the score, lock, AND final spread on ALL ${games.length} loaded game(s) — including any that are genuinely over. currentSpread (the open line) is left alone. Use this if results still look wrong after "Revert All Scored Games". Continue?`)) return;
+
+      for (const game of games) {
+        game.homeScore = null;
+        game.awayScore = null;
+        game.status = 'scheduled';
+        game.finalSpread = null;
+      }
+
+      saveGames();
+      renderGamesTable();
+      renderSpreadsTable();
+      renderScoreEntryTable();
+      renderPlayerResults();
+      updateStats();
+      showAlert(`Cleared locks and scores on all ${games.length} game(s) — everything is back to scheduled/unlocked`, 'success');
+    }
+
+    // A pick's stored side ('favorite'/'underdog') was computed against
+    // whatever spread was showing when the player picked — if the line
+    // that ends up locked has the other team favored (or is a forced
+    // pick'em like the "Games Missing a Spread" panel uses), that stored
+    // side no longer matches reality and grades backwards. Deriving it
+    // fresh from the picked team vs. the locked spread's actual favorite
+    // is always correct, regardless of what the line looked like earlier.
+    function sideOfPick(game, pick) {
+      const homeFavored = game.finalSpread < 0;
+      const favoriteTeam = homeFavored ? game.homeTeam : game.awayTeam;
+      return pick.team === favoriteTeam ? 'favorite' : 'underdog';
+    }
+
     function scorePickResult(homeScore, awayScore, lockedSpread, pickedSide) {
       const homeMargin = homeScore - awayScore;
       const coverMargin = homeMargin + lockedSpread;
@@ -1376,25 +2652,29 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
       }
     }
 
-    function renderPlayerResults() {
+    async function renderPlayerResults() {
       const tbody = document.getElementById('playerResultsBody');
-      const scoredGames = games.filter(g => g.homeScore !== null && g.finalSpread !== null);
+      const scoredGames = games.filter(g => isValidScore(g.homeScore) && isValidSpread(g.finalSpread));
 
       if (scoredGames.length === 0) {
         tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#999;">Enter final scores above to see player results</td></tr>';
         return;
       }
 
-      // Get all player picks from localStorage
-      const playerData = {};
-      for (let i = 0; i < localStorage.length; i++) {
-        const key = localStorage.key(i);
-        if (key && key.startsWith('dlc_picks_')) {
-          const playerName = key.replace('dlc_picks_', '');
-          try {
-            const picks = JSON.parse(localStorage.getItem(key));
-            playerData[playerName] = picks;
-          } catch(e) {}
+      // Player picks live in Firebase (this used to read localStorage only,
+      // which is just whatever's in the commissioner's own browser - real
+      // picks made from players' own devices never showed up here).
+      let playerData = {};
+      try {
+        playerData = await DLC_DB.loadAllPlayerPicks();
+      } catch (e) {
+        console.warn('Firebase load failed for player results, trying localStorage:', e);
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (key && key.startsWith('dlc_picks_')) {
+            const playerName = key.replace('dlc_picks_', '');
+            try { playerData[playerName] = JSON.parse(localStorage.getItem(key)); } catch(e) {}
+          }
         }
       }
 
@@ -1403,8 +2683,11 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
         return;
       }
 
-      // Calculate results per player
-      const results = Object.entries(playerData).map(([player, picks]) => {
+      // Calculate results per player - restricted to the known roster so
+      // stray/test names that might exist as keys in Firebase (leftover
+      // from testing, never real players) can't show up here either.
+      const roster = typeof PLAYER_EMAILS !== 'undefined' ? Object.keys(PLAYER_EMAILS) : Object.keys(playerData);
+      const results = Object.entries(playerData).filter(([player]) => roster.includes(player)).map(([player, picks]) => {
         let wins = 0, pushes = 0, losses = 0, totalPoints = 0, pickCount = 0;
 
         Object.entries(picks).forEach(([gameId, pick]) => {
@@ -1413,7 +2696,7 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
 
           pickCount++;
           const { result, points } = scorePickResult(
-            game.homeScore, game.awayScore, game.finalSpread, pick.side
+            game.homeScore, game.awayScore, game.finalSpread, sideOfPick(game, pick)
           );
 
           totalPoints += points;
@@ -1433,7 +2716,7 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
       }
 
       tbody.innerHTML = results.map((r, idx) => `
-        <tr style="${idx === 0 ? 'background:#f0fdf4;' : ''}">
+        <tr style="cursor:pointer;${idx === 0 ? 'background:#f0fdf4;' : ''}" onclick="showPlayerDetail('${r.player}')" title="Click to see ${r.player}'s picks">
           <td style="font-weight:700;font-size:14px;">
             ${idx === 0 ? '🥇 ' : idx === 1 ? '🥈 ' : idx === 2 ? '🥉 ' : ''}${r.player}
           </td>
@@ -1446,8 +2729,252 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
       `).join('');
     }
 
+    // Drill-down for one player's row in the results table above — every
+    // game they picked, the spread it locked at, the final score, and
+    // whether it was a win/push/loss. Re-fetches that player's picks
+    // fresh rather than reusing renderPlayerResults()'s local copy, since
+    // that copy isn't kept around after the table finishes rendering.
+    async function showPlayerDetail(playerName) {
+      document.getElementById('playerDetailTitle').textContent = `${playerName}'s Picks`;
+      const body = document.getElementById('playerDetailBody');
+      body.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#999;">Loading...</td></tr>';
+      document.getElementById('playerDetailModal').classList.add('active');
+
+      let picks;
+      try {
+        picks = await DLC_DB.loadPlayerPicks(playerName);
+      } catch (e) {
+        body.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#991b1b;">Couldn't load picks: ${e.message}</td></tr>`;
+        return;
+      }
+
+      const rows = Object.entries(picks)
+        .map(([gameId, pick]) => ({ pick, game: games.find(g => g.id === gameId) }))
+        .filter(r => r.game)
+        .sort((a, b) => new Date(a.game.gameTime) - new Date(b.game.gameTime));
+
+      if (rows.length === 0) {
+        body.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#999;">No picks found for this player</td></tr>';
+        return;
+      }
+
+      body.innerHTML = rows.map(({ game, pick }) => {
+        // Prefer the locked spread once it exists; fall back to the
+        // current (unlocked) line so an upcoming pick still shows a
+        // number instead of blank.
+        const spread = isValidSpread(game.finalSpread) ? game.finalSpread
+                     : isValidSpread(game.currentSpread) ? game.currentSpread
+                     : null;
+        const spreadLabel = spread === null
+          ? 'No line yet'
+          : (spread <= 0 ? `${game.homeAbbr} ${spread}` : `${game.awayAbbr} -${spread}`);
+
+        const hasScore = isValidScore(game.homeScore) && isValidScore(game.awayScore);
+        const scoreLabel = hasScore ? `${game.awayScore}-${game.homeScore}` : '—';
+
+        let resultLabel = '<span style="color:#999;">Not scored yet</span>';
+        if (hasScore && isValidSpread(game.finalSpread)) {
+          const { result, points } = scorePickResult(game.homeScore, game.awayScore, game.finalSpread, sideOfPick(game, pick));
+          const style = result === 'WIN' ? 'color:#15803d;font-weight:600;'
+                      : result === 'PUSH' ? 'color:#854d0e;font-weight:600;'
+                      : 'color:#991b1b;font-weight:600;';
+          const icon = result === 'WIN' ? '✅' : result === 'PUSH' ? '🤝' : '❌';
+          resultLabel = `<span style="${style}">${icon} ${result} (${points}pt)</span>`;
+        }
+
+        return `<tr>
+          <td style="font-size:13px;">${game.awayTeam} @ ${game.homeTeam}</td>
+          <td style="font-size:13px;font-weight:600;">${pick.team}</td>
+          <td style="font-size:13px;">${spreadLabel}</td>
+          <td style="font-size:13px;">${scoreLabel}</td>
+          <td style="font-size:13px;">${resultLabel}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function closePlayerDetailModal() {
+      document.getElementById('playerDetailModal').classList.remove('active');
+    }
+
+    // One-click "score games that are over" — calls the same
+    // /api/auto-score endpoint the daily 9 PM Pacific cron job uses (see
+    // ESPN-API-NOTES.md), with ?force=1 to skip its "only during the 9 PM
+    // hour" gate so it runs immediately on click. That endpoint reads the
+    // live games straight from Firebase, checks ESPN for anything that's
+    // gone final, and writes scores (locking the spread too, if a game
+    // wasn't locked yet) straight back to Firebase — same server code
+    // either way, so this button and the nightly cron can't disagree with
+    // each other. Every player's points are already computed live from
+    // homeScore/finalSpread once it's saved — there's no separate scoring
+    // step once this returns. Refreshes this page's own copy of games
+    // from Firebase afterward so the tables reflect what was just written.
+    // One-click recovery/catch-up: repairs any missing or invalid spread
+    // from ESPN first (fixMissingSpreadsFromESPN — covers games at any
+    // status, including already-final ones), then scores every game ESPN
+    // reports as final using whatever spread that just left in place
+    // (syncFinalScoresFromESPN, which re-locks finalSpread from
+    // currentSpread on its own if needed). Running both in this order
+    // means a game can't get scored with a spread that's still bad, and
+    // a single click both restores real final scores and makes sure the
+    // spread backing them is real too — the two were previously separate
+    // buttons, which is how a game could end up scored without ever
+    // getting a valid spread repaired first.
+    async function loadFinishedGamesWithFinalSpread() {
+      await fixMissingSpreadsFromESPN();
+      await syncFinalScoresFromESPN();
+      showAlert('Done — spreads repaired and every ESPN-final game scored', 'success');
+    }
+
+    async function syncFinalScoresFromESPN() {
+      const statusEl = document.getElementById('scoreSyncStatus');
+      statusEl.textContent = '⏳ Checking for finished games...';
+
+      let data;
+      try {
+        const res = await fetch('/api/auto-score?force=1');
+        data = await res.json();
+        if (!res.ok) {
+          statusEl.textContent = `❌ ${data.error || `Request failed (${res.status})`}`;
+          return;
+        }
+      } catch (e) {
+        console.error('Score sync failed:', e);
+        statusEl.textContent = `❌ Couldn't reach the scoring endpoint: ${e.message}`;
+        return;
+      }
+
+      if (!data.scored) {
+        statusEl.textContent = data.message || 'ℹ️ No new final scores yet — check back later.';
+        return;
+      }
+
+      try {
+        games = await DLC_DB.loadGames();
+      } catch (e) {
+        console.warn('Could not refresh games after scoring:', e);
+      }
+      updateStats();
+      renderGamesTable();
+      renderSpreadsTable();
+      renderScoresTab();
+
+      statusEl.textContent = `✅ Scored ${data.scored} finished game${data.scored !== 1 ? 's' : ''}` +
+        (data.locked > 0 ? ` (auto-locked ${data.locked})` : '') +
+        (data.skippedNoSpread > 0 ? ` — ${data.skippedNoSpread} loaded with a score but no spread was ever set, add one in the Spreads tab to lock and score ${data.skippedNoSpread !== 1 ? 'them' : 'it'}` : '') + '.';
+    }
+
+    // Repairs bad spreads — null or literally NaN, which "!== null"
+    // checks elsewhere in this file don't catch, letting a NaN slip
+    // through as if it were a real value. Two distinct cases, since a
+    // game can have a fine currentSpread but a stuck-bad finalSpread
+    // (a lock captured a bad number before currentSpread was later
+    // corrected by hand — the lock was never redone) or a genuinely bad
+    // currentSpread (needs a real number pulled from ESPN's odds).
+    // Covers games at any status, including already-final ones — ESPN's
+    // scoreboard for a given date still carries that game's line even
+    // after it's over, which is exactly the historical line a locked
+    // spread is supposed to capture. Anywhere this fills in finalSpread
+    // for an already-final game, that game starts scoring immediately —
+    // no separate manual lock needed.
+    async function fixMissingSpreadsFromESPN() {
+      const statusEl = document.getElementById('spreadFixStatus');
+      // Firebase silently drops object keys whose value is undefined on
+      // write (JSON.stringify omits them), so a field that was NaN when
+      // saved can come back missing entirely rather than as NaN. undefined
+      // fails Number.isNaN (it only returns true for the actual number
+      // NaN), which is why the first version of this check missed it.
+      const isBad = (v) => v === null || v === undefined || Number.isNaN(v);
+      const needsLock = (g) => g.status === 'final' || isValidScore(g.homeScore);
+
+      // Case 1: finalSpread is bad but currentSpread already holds a
+      // good number — just re-lock from it, no ESPN call needed.
+      let relocked = 0;
+      for (const game of games) {
+        if (isBad(game.finalSpread) && !isBad(game.currentSpread) && needsLock(game)) {
+          game.finalSpread = game.currentSpread;
+          relocked++;
+        }
+      }
+
+      // Case 2: currentSpread itself is bad, so there's nothing valid to
+      // copy from — pull the real line from ESPN.
+      const broken = games.filter(g => isBad(g.currentSpread));
+
+      let fixed = 0, stillMissing = 0, lockedFromESPN = 0;
+      if (broken.length > 0) {
+        if (typeof ESPN_API === 'undefined') {
+          statusEl.textContent = '⚠️ espn-api.js did not load.';
+          return;
+        }
+
+        statusEl.textContent = `⏳ Fetching ESPN odds for ${broken.length} game${broken.length !== 1 ? 's' : ''}...`;
+
+        const times = broken.map(g => new Date(g.gameTime).getTime());
+        const fmt = (d) => d.toISOString().slice(0, 10).replace(/-/g, '');
+        const from = new Date(Math.min(...times)); from.setDate(from.getDate() - 1);
+        const to = new Date(Math.max(...times)); to.setDate(to.getDate() + 1);
+        const dates = `${fmt(from)}-${fmt(to)}`;
+        const leagues = [...new Set(broken.map(g => g.league === 'NFL' ? 'nfl' : 'cfb'))];
+
+        let espnGames;
+        try {
+          espnGames = await ESPN_API.fetchWeekGames({ dates, leagues });
+        } catch (e) {
+          console.error('ESPN spread fetch failed:', e);
+          statusEl.textContent = `❌ ESPN fetch failed: ${e.message}`;
+          return;
+        }
+
+        for (const game of broken) {
+          const match = espnGames.find(e =>
+            (game.espnEventId && e.espnEventId === game.espnEventId) ||
+            (!game.espnEventId && e.league === game.league &&
+             e.homeAbbr === game.homeAbbr && e.awayAbbr === game.awayAbbr)
+          );
+          if (!match || match.currentSpread === null) { stillMissing++; continue; }
+          game.currentSpread = match.currentSpread;
+          game.spreadLastUpdated = new Date().toISOString();
+          fixed++;
+
+          if (isBad(game.finalSpread) && needsLock(game)) {
+            game.finalSpread = match.currentSpread;
+            lockedFromESPN++;
+          }
+        }
+      }
+
+      if (fixed === 0 && relocked === 0) {
+        statusEl.textContent = broken.length === 0
+          ? 'ℹ️ No games with a missing/invalid spread.'
+          : `ℹ️ ESPN had no line for ${stillMissing} game${stillMissing !== 1 ? 's' : ''} with a bad spread — needs one entered by hand.`;
+        return;
+      }
+
+      try {
+        await DLC_DB.saveGames(games);
+      } catch (e) {
+        console.error('Could not save repaired spreads:', e);
+        statusEl.textContent = `❌ Repaired ${fixed + relocked} spread(s) locally but saving to Firebase failed: ${e.message}`;
+        return;
+      }
+
+      updateStats();
+      renderGamesTable();
+      renderSpreadsTable();
+      renderScoresTab();
+
+      const totalLocked = relocked + lockedFromESPN;
+      const parts = [];
+      if (fixed > 0) parts.push(`fetched ${fixed} spread${fixed !== 1 ? 's' : ''} from ESPN`);
+      if (relocked > 0) parts.push(`re-locked ${relocked} game${relocked !== 1 ? 's' : ''} from an already-correct spread`);
+      if (totalLocked > 0) parts.push(`${totalLocked} finished game${totalLocked !== 1 ? 's' : ''} now score${totalLocked === 1 ? 's' : ''}`);
+      if (stillMissing > 0) parts.push(`${stillMissing} still have no line from ESPN — needs a spread entered by hand`);
+
+      statusEl.textContent = `✅ ${parts.join('; ')}.`;
+    }
+
     function scoreAllGames() {
-      const unscored = games.filter(g => g.finalSpread !== null && g.homeScore === null);
+      const unscored = games.filter(g => isValidSpread(g.finalSpread) && !isValidScore(g.homeScore));
       if (unscored.length === 0) {
         showAlert('All locked games already have scores entered', 'success');
         return;
@@ -1456,7 +2983,7 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
     }
 
     function exportScores() {
-      const scoredGames = games.filter(g => g.homeScore !== null && g.finalSpread !== null);
+      const scoredGames = games.filter(g => isValidScore(g.homeScore) && isValidSpread(g.finalSpread));
       if (scoredGames.length === 0) {
         showAlert('No scored games to export yet', 'error');
         return;
@@ -1479,7 +3006,7 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
         Object.entries(picks).forEach(([gameId, pick]) => {
           const game = scoredGames.find(g => g.id === gameId);
           if (!game) return;
-          const { result, points } = scorePickResult(game.homeScore, game.awayScore, game.finalSpread, pick.side);
+          const { result, points } = scorePickResult(game.homeScore, game.awayScore, game.finalSpread, sideOfPick(game, pick));
           rows.push([
             player,
             `${game.awayTeam} @ ${game.homeTeam}`,
@@ -1503,7 +3030,271 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
       showAlert('Scores exported!', 'success');
     }
 
+    // ─── ESPN Auto-Load ─────────────────────────────────────────────────────
+
+    let espnFetchedGames = [];
+
+    function initESPNDateDefaults() {
+      const fromEl = document.getElementById('espnFromDate');
+      const toEl = document.getElementById('espnToDate');
+      if (!fromEl || !toEl || fromEl.value) return; // don't clobber if already set
+      const today = new Date();
+      const end = new Date(today);
+      end.setDate(end.getDate() + 6);
+      fromEl.value = today.toISOString().slice(0, 10);
+      toEl.value = end.toISOString().slice(0, 10);
+    }
+
+    async function fetchFromESPN() {
+      const statusEl = document.getElementById('espnFetchStatus');
+      const week = parseInt(document.getElementById('espnWeek').value) || 1;
+      const season = parseInt(document.getElementById('espnSeason').value) || new Date().getFullYear();
+      const fromVal = document.getElementById('espnFromDate').value;
+      const toVal = document.getElementById('espnToDate').value;
+      // ESPN's `dates=YYYYMMDD-YYYYMMDD` range query is more reliable than
+      // asking by week number, which doesn't always resolve to the full
+      // slate (especially for college football's many groups/conferences).
+      const dates = (fromVal && toVal) ? `${fromVal.replace(/-/g, '')}-${toVal.replace(/-/g, '')}` : null;
+      const leagues = [];
+      if (document.getElementById('espnIncludeNFL').checked) leagues.push('nfl');
+      if (document.getElementById('espnIncludeCFB').checked) leagues.push('cfb');
+
+      if (!leagues.length) {
+        statusEl.textContent = '⚠️ Pick at least one league.';
+        return;
+      }
+      if (!dates) {
+        statusEl.textContent = '⚠️ Set a From/To date range.';
+        return;
+      }
+      if (typeof ESPN_API === 'undefined') {
+        statusEl.textContent = '⚠️ espn-api.js did not load.';
+        return;
+      }
+
+      statusEl.textContent = '⏳ Fetching...';
+      try {
+        espnFetchedGames = await ESPN_API.fetchWeekGames({ week, season, dates, leagues });
+        const breakdown = Object.entries(ESPN_API.lastFetchDebug || {})
+          .map(([lg, d]) => `${lg.toUpperCase()} ${d.mapped}/${d.raw}`)
+          .join(', ');
+        statusEl.textContent = `✅ ${espnFetchedGames.length} game${espnFetchedGames.length !== 1 ? 's' : ''} found` +
+          (breakdown ? ` (mapped/raw — ${breakdown})` : '');
+        renderESPNPreview();
+      } catch (e) {
+        console.error('ESPN fetch failed:', e);
+        statusEl.textContent = `❌ ESPN fetch failed: ${e.message}`;
+        espnFetchedGames = [];
+        document.getElementById('espnPreview').innerHTML = '';
+      }
+    }
+
+    function renderESPNPreview() {
+      const preview = document.getElementById('espnPreview');
+      if (!espnFetchedGames.length) { preview.innerHTML = ''; return; }
+
+      const rows = espnFetchedGames.map((g, i) => {
+        const spreadLabel = g.currentSpread === null
+          ? '—'
+          : (g.currentSpread <= 0
+              ? `${g.homeAbbr} ${g.currentSpread}`
+              : `${g.awayAbbr} -${g.currentSpread}`);
+        const awayLabel = (g.awayRank ? `#${g.awayRank} ` : '') + g.awayTeam;
+        const homeLabel = (g.homeRank ? `#${g.homeRank} ` : '') + g.homeTeam;
+        return `<tr>
+          <td style="padding:8px 12px;font-size:13px;">${i + 1}</td>
+          <td style="padding:8px 12px;font-size:12px;color:#666;">${g.league}</td>
+          <td style="padding:8px 12px;font-size:13px;font-weight:500;">${awayLabel} @ ${homeLabel}</td>
+          <td style="padding:8px 12px;font-size:13px;color:#10b981;font-weight:600;">${spreadLabel}</td>
+          <td style="padding:8px 12px;font-size:12px;color:#999;">${new Date(g.gameTime).toLocaleString()}</td>
+        </tr>`;
+      }).join('');
+
+      preview.innerHTML = `
+        <h4 style="margin-bottom:10px;color:#333;">Preview (${espnFetchedGames.length} games)</h4>
+        <div style="max-height:320px;overflow-y:auto;border:1px solid #e0e0e0;border-radius:8px;">
+          <table style="width:100%;border-collapse:collapse;">
+            <thead><tr style="background:#fafafa;">
+              <th style="padding:8px 12px;text-align:left;font-size:12px;color:#666;">#</th>
+              <th style="padding:8px 12px;text-align:left;font-size:12px;color:#666;">League</th>
+              <th style="padding:8px 12px;text-align:left;font-size:12px;color:#666;">Matchup</th>
+              <th style="padding:8px 12px;text-align:left;font-size:12px;color:#666;">Spread</th>
+              <th style="padding:8px 12px;text-align:left;font-size:12px;color:#666;">Kickoff</th>
+            </tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        <button class="btn btn-primary" style="margin-top:14px;" onclick="importESPNGames()">⬇️ Import These Games</button>`;
+    }
+
+    function importESPNGames() {
+      if (!espnFetchedGames.length) return;
+      games.push(...espnFetchedGames);
+      saveGames();
+      updateStats();
+      renderGamesTable();
+      renderSpreadsTable();
+      renderUpcomingGames();
+      showAlert(`✅ Imported ${espnFetchedGames.length} games from ESPN!`, 'success');
+      clearESPNPreview();
+      document.querySelector('[data-tab="games"]').click();
+    }
+
+    function clearESPNPreview() {
+      espnFetchedGames = [];
+      document.getElementById('espnPreview').innerHTML = '';
+      document.getElementById('espnFetchStatus').textContent = '';
+    }
+
     // ─── Yahoo Sports Paste Parser ────────────────────────────────────────────
+
+    async function fetchFromYahoo() {
+      const statusEl = document.getElementById('yahooFetchStatus');
+      const leagueSelect = document.getElementById('pasteLeague').value; // 'NFL' or 'FBS'
+      const league = leagueSelect === 'FBS' ? 'fbs' : 'nfl';
+      const customUrl = document.getElementById('yahooSourceUrl').value.trim();
+
+      const query = customUrl
+        ? `url=${encodeURIComponent(customUrl)}`
+        : `league=${league}`;
+
+      statusEl.textContent = '⏳ Fetching from Yahoo...';
+      try {
+        const res = await fetch(`/api/yahoo-scoreboard?${query}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `Yahoo fetch failed (${res.status})`);
+
+        document.getElementById('yahoopasteArea').value = data.text;
+        previewParsedGames();
+
+        const parsed = parseYahooSpreads(data.text);
+        statusEl.textContent = parsed.length > 0
+          ? `✅ Pulled the page — ${parsed.length} game${parsed.length !== 1 ? 's' : ''} found. Check the preview below before importing.`
+          : `⚠️ Pulled the page but found 0 games — Yahoo's markup may have changed. Falling back to manual copy/paste is your best bet right now.`;
+      } catch (e) {
+        console.error('Yahoo fetch failed:', e);
+        statusEl.textContent = `❌ ${e.message}. Use the manual copy/paste steps below instead.`;
+      }
+    }
+
+    // Full names for the schedule page's abbreviations - Yahoo's schedule
+    // page only shows short city names ("LA Rams", "NY Jets"), not full
+    // "City Mascot" names like the rest of this app uses elsewhere.
+    const NFL_TEAM_NAMES = {
+      ARI: 'Arizona Cardinals', ATL: 'Atlanta Falcons', BAL: 'Baltimore Ravens',
+      BUF: 'Buffalo Bills', CAR: 'Carolina Panthers', CHI: 'Chicago Bears',
+      CIN: 'Cincinnati Bengals', CLE: 'Cleveland Browns', DAL: 'Dallas Cowboys',
+      DEN: 'Denver Broncos', DET: 'Detroit Lions', GB: 'Green Bay Packers',
+      HOU: 'Houston Texans', IND: 'Indianapolis Colts', JAX: 'Jacksonville Jaguars',
+      KC: 'Kansas City Chiefs', LV: 'Las Vegas Raiders', LAC: 'Los Angeles Chargers',
+      LAR: 'Los Angeles Rams', MIA: 'Miami Dolphins', MIN: 'Minnesota Vikings',
+      NE: 'New England Patriots', NO: 'New Orleans Saints', NYG: 'New York Giants',
+      NYJ: 'New York Jets', PHI: 'Philadelphia Eagles', PIT: 'Pittsburgh Steelers',
+      SF: 'San Francisco 49ers', SEA: 'Seattle Seahawks', TB: 'Tampa Bay Buccaneers',
+      TEN: 'Tennessee Titans', WAS: 'Washington Commanders'
+    };
+
+    // Yahoo's schedule page (sports.yahoo.com/{nfl|college-football}/schedule/)
+    // lists each game as a pair of team lines followed by a variable-length
+    // details block:
+    //   Away Team ABBR
+    //   Home Team ABBR
+    //   ...one or more details lines...
+    // Confirmed against a real fetch of both the NFL and FBS pages, and the
+    // two turned out to need meaningfully different handling:
+    //
+    // NFL: always exactly one details line -
+    //   Network Tickets from $N [FAVORITE_ABBR -SPREAD O/U TOTAL]
+    // (the odds portion only appears once a line's posted; no odds yet is
+    // "no spread" (currentSpread: null), not a parse failure.)
+    //
+    // FBS: the default page URL renders a "Top 25 Schedule" - only games
+    // involving a ranked team, not the full slate (there's an "All FBS"
+    // filter on the page for the rest, not separately confirmed as its own
+    // URL). Two more differences from NFL show up there:
+    //   - A ranked team's line is prefixed with its rank number, e.g.
+    //     "14 USC USC" (rank 14, team "USC", abbr "USC").
+    //   - Because the page is a rolling "this week" view, it mixes games
+    //     already played (details block is a final-score line plus a
+    //     stat-leader line, e.g. "USC 42 - SJSU 26" / "J. Maiava 286 Pass
+    //     Yds...") with games that haven't kicked off yet (a single
+    //     odds line, same shape as NFL's). Already-played games are
+    //     dropped entirely here rather than imported - there's no real
+    //     kickoff time for them, and stamping one with a fake future
+    //     gameTime would make a finished game look pickable.
+    // Team lines are reliably told apart from either kind of details line
+    // because a team line always ends in an all-caps abbreviation, while a
+    // score line ends in a score digit and an odds line ends in the total
+    // (both digits) - so games are parsed by scanning for the next team-line
+    // pair rather than assuming a fixed line count per game.
+    function parseYahooSchedule(text) {
+      const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+      const teamLine = /^(?:(\d{1,2})\s+)?(.+?)\s+([A-Z]{2,5})$/;
+      const oddsTail = /([A-Z0-9]{2,5})\s+(-?\d+(?:\.\d+)?)\s+O\/U\s+(\d+(?:\.\d+)?)\s*$/;
+      const scoreLine = /\d{1,3}\s*-\s*.+\d{1,3}$/;
+      const isHeader = (line) => /^Away\s+Home\b/i.test(line);
+      const isTeamLine = (line) => !isHeader(line) && teamLine.test(line);
+
+      const games = [];
+      let i = 0;
+      while (i < lines.length) {
+        if (isHeader(lines[i])) { i++; continue; }
+
+        const awayOk = isTeamLine(lines[i]);
+        const homeOk = awayOk && lines[i + 1] && isTeamLine(lines[i + 1]);
+
+        if (awayOk && homeOk) {
+          const awayMatch = lines[i].match(teamLine);
+          const homeMatch = lines[i + 1].match(teamLine);
+          const awayRank = awayMatch[1] ? parseInt(awayMatch[1], 10) : null;
+          const homeRank = homeMatch[1] ? parseInt(homeMatch[1], 10) : null;
+          const awayAbbr = awayMatch[3];
+          const homeAbbr = homeMatch[3];
+          const awayTeam = NFL_TEAM_NAMES[awayAbbr] || awayMatch[2].trim();
+          const homeTeam = NFL_TEAM_NAMES[homeAbbr] || homeMatch[2].trim();
+
+          // Collect every details line up to the next team-line pair (or
+          // header, or end of text) - this is what makes the variable
+          // 1-line (upcoming) vs 2-line (already played) blocks work.
+          let j = i + 2;
+          const details = [];
+          while (j < lines.length) {
+            const nextIsPair = isTeamLine(lines[j]) && lines[j + 1] && isTeamLine(lines[j + 1]);
+            if (isHeader(lines[j]) || nextIsPair) break;
+            details.push(lines[j]);
+            j++;
+          }
+
+          const alreadyPlayed = details.some(d => scoreLine.test(d));
+          if (!alreadyPlayed) {
+            let spread = null, rawSpread = null;
+            for (const d of details) {
+              const oddsMatch = d.match(oddsTail);
+              if (oddsMatch) {
+                const favoriteAbbr = oddsMatch[1];
+                rawSpread = parseFloat(oddsMatch[2]);
+                spread = (favoriteAbbr === homeAbbr) ? rawSpread : Math.abs(rawSpread);
+              }
+            }
+            games.push({ awayTeam, awayAbbr, awayRank, homeTeam, homeAbbr, homeRank, spread, rawSpread, day: null, time: null });
+          }
+          i = j;
+        } else {
+          i += 1;
+        }
+      }
+
+      return games;
+    }
+
+    // Tries the schedule-page format (the current source) first, falls
+    // back to the older inline "(-3, 43.5)" article format in case someone
+    // pastes from a different kind of Yahoo page by hand.
+    function parseYahooAny(text) {
+      const schedule = parseYahooSchedule(text);
+      if (schedule.length > 0) return schedule;
+      return parseYahooSpreads(text);
+    }
 
     function parseYahooSpreads(text) {
       const games = [];
@@ -1567,7 +3358,7 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
 
     function previewParsedGames() {
       const text = document.getElementById('yahoopasteArea').value;
-      const parsed = parseYahooSpreads(text);
+      const parsed = parseYahooAny(text);
       const countEl = document.getElementById('parseCount');
       const preview = document.getElementById('parsedPreview');
 
@@ -1577,15 +3368,18 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
         return;
       }
 
-      countEl.textContent = `✅ ${parsed.length} game${parsed.length !== 1 ? 's' : ''} found`;
+      const withSpread = parsed.filter(g => g.spread !== null && g.spread !== undefined).length;
+      countEl.textContent = `✅ ${parsed.length} game${parsed.length !== 1 ? 's' : ''} found (${withSpread} with a line posted)`;
 
       const rows = parsed.map((g, i) => {
-        const favLabel = g.spread <= 0
-          ? `${g.homeTeam} (${g.spread})`
-          : `${g.awayTeam} (${g.rawSpread})`;
+        const favLabel = (g.spread === null || g.spread === undefined)
+          ? 'No line yet'
+          : (g.spread <= 0 ? `${g.homeTeam} (${g.spread})` : `${g.awayTeam} (${g.rawSpread})`);
+        const awayLabel = (g.awayRank ? `#${g.awayRank} ` : '') + g.awayTeam;
+        const homeLabel = (g.homeRank ? `#${g.homeRank} ` : '') + g.homeTeam;
         return `<tr>
           <td style="padding:8px 12px;font-size:13px;">${i + 1}</td>
-          <td style="padding:8px 12px;font-size:13px;font-weight:500;">${g.awayTeam} @ ${g.homeTeam}</td>
+          <td style="padding:8px 12px;font-size:13px;font-weight:500;">${awayLabel} @ ${homeLabel}</td>
           <td style="padding:8px 12px;font-size:13px;color:#667eea;font-weight:600;">${favLabel}</td>
           <td style="padding:8px 12px;font-size:12px;color:#999;">${g.time || g.day}</td>
         </tr>`;
@@ -1606,11 +3400,60 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
         </div>`;
     }
 
+    // Yahoo's paste format gives a date without a year ("Saturday, Jan. 3")
+    // and a time that isn't always a clock time ("Sunday Night Football").
+    // Best-effort parse into a real future kickoff time - this used to just
+    // stamp the import moment as gameTime, which made every imported game
+    // look already-started within seconds (breaking both pick-locking and
+    // Coin's "only pick upcoming games" filter).
+    function parseYahooGameTime(dayStr, timeStr) {
+      const MONTHS = { jan:0, feb:1, mar:2, apr:3, may:4, jun:5, jul:6, aug:7, sep:8, oct:9, nov:10, dec:11 };
+      const now = new Date();
+      let month = null, day = null;
+
+      if (dayStr) {
+        const m = dayStr.match(/([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})/);
+        if (m && MONTHS[m[1].toLowerCase()] !== undefined) {
+          month = MONTHS[m[1].toLowerCase()];
+          day = parseInt(m[2], 10);
+        }
+      }
+
+      let hour = 13, minute = 0; // default 1:00 PM if no parseable clock time
+      if (timeStr) {
+        const t = timeStr.match(/(\d{1,2})(?::(\d{2}))?\s*(a\.m\.|p\.m\.)/i);
+        if (t) {
+          hour = parseInt(t[1], 10) % 12;
+          minute = t[2] ? parseInt(t[2], 10) : 0;
+          if (/p\.m\./i.test(t[3])) hour += 12;
+        }
+      }
+
+      if (month === null) {
+        // Couldn't parse a date at all - default to the coming Sunday
+        // rather than "right now", so the game is at least still pickable.
+        const d = new Date(now);
+        d.setDate(d.getDate() + ((7 - d.getDay()) % 7 || 7));
+        d.setHours(hour, minute, 0, 0);
+        return d.toISOString();
+      }
+
+      let year = now.getFullYear();
+      let candidate = new Date(year, month, day, hour, minute, 0, 0);
+      // A date more than a week in the past is probably next year's
+      // occurrence (e.g. parsing a January bowl game while importing in
+      // the fall), not this year's already-passed one.
+      if (candidate < now && (now - candidate) > 7 * 24 * 60 * 60 * 1000) {
+        candidate = new Date(year + 1, month, day, hour, minute, 0, 0);
+      }
+      return candidate.toISOString();
+    }
+
     function importParsedGames() {
       const text   = document.getElementById('yahoopasteArea').value;
       const league = document.getElementById('pasteLeague').value;
       const week   = parseInt(document.getElementById('pasteWeek').value) || 8;
-      const parsed = parseYahooSpreads(text);
+      const parsed = parseYahooAny(text);
 
       if (parsed.length === 0) {
         showAlert('No games found. Paste the Yahoo Sports spreads text first.', 'error');
@@ -1620,14 +3463,16 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
       const newGames = parsed.map((g, i) => ({
         id: `game-${Date.now()}-${i}`,
         week,
-        season: 2025,
+        season: new Date().getFullYear(),
         league,
         homeTeam:          g.homeTeam,
-        homeAbbr:          g.homeTeam.split(' ').slice(-1)[0].substring(0, 3).toUpperCase(),
+        homeAbbr:          g.homeAbbr || g.homeTeam.split(' ').slice(-1)[0].substring(0, 3).toUpperCase(),
+        homeRank:          g.homeRank || null,
         awayTeam:          g.awayTeam,
-        awayAbbr:          g.awayTeam.split(' ').slice(-1)[0].substring(0, 3).toUpperCase(),
-        gameTime:          new Date().toISOString(),
-        currentSpread:     g.spread,
+        awayAbbr:          g.awayAbbr || g.awayTeam.split(' ').slice(-1)[0].substring(0, 3).toUpperCase(),
+        awayRank:          g.awayRank || null,
+        gameTime:          parseYahooGameTime(g.day, g.time),
+        currentSpread:     (g.spread === undefined ? null : g.spread),
         spreadLastUpdated: new Date().toISOString(),
         finalSpread:       null,
         status:            'scheduled',
@@ -1653,6 +3498,380 @@ Cleveland Browns at Cincinnati Bengals (-7.5, 44.5)
       document.getElementById('parseCount').textContent = '';
       document.getElementById('parsedPreview').innerHTML = '';
     }
-  </script>
+  
+
+
+// Player email addresses
+const PLAYER_EMAILS = {"Da Commish": "rzwitt@gmail.com", "Honey": "susie0729@gmail.com", "Q": "cookinvic@gmail.com", "O": "Oscar_witt@yahoo.com", "Milo": "milocwitt@gmail.com", "ML": "marylouwitt74@gmail.com", "Pops": "marylouwitt74@gmail.com", "Coin": "rzwitt@gmail.com", "Jason": "showJM@state.gov", "Owls": "Allison.witt.click@gmail.com, allistairclick@gmail.com", "Cobe": "cobe.click@icloud.com", "Abby": "acjurasin@gmail.com"};
+
+function getAllPlayerEmails() {
+  return Object.values(PLAYER_EMAILS).join(', ');
+}
+
+function fillAllEmails() {
+  document.getElementById('emailRecipients').value = getAllPlayerEmails();
+}
+
+// ── Email Generation ────────────────────────────────────────────────
+// This used to run its own copy of the scoring logic (calculateGamePoints)
+// which didn't match the real one: it read a "lockedSpread" field that
+// doesn't exist anywhere in this app (always falling back to currentSpread,
+// not the actual locked finalSpread), used the stale pick.side instead of
+// deriving it fresh, defaulted every game's week to a hardcoded 8, and
+// pulled its player list from whatever names existed in Firebase instead
+// of the real 12-player roster. None of that agreed with what the
+// leaderboard actually shows. Now it calls the exact same
+// scorePickResult()/sideOfPick()/isValidScore()/isValidSpread() the rest
+// of this app uses, restricted to PLAYER_EMAILS' roster, so the email
+// can't disagree with the site.
+async function generateWeeklyEmail() {
+  const week = parseInt(document.getElementById('emailWeek').value);
+
+  const allPicks = await DLC_DB.loadAllPlayerPicks();
+  const allGames = await DLC_DB.loadGames();
+
+  const standings = calculateStandings(allPicks, allGames);
+
+  const emailHTML = `
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #000;">
+  <div style="background: linear-gradient(135deg, #f5c518 0%, #d4a017 100%); padding: 30px; text-align: center; border-radius: 12px 12px 0 0;">
+    <h1 style="margin: 0; font-size: 32px; color: #000;">🏈 Dumb Luck Cup</h1>
+    <p style="margin: 10px 0 0 0; font-size: 18px; color: rgba(0,0,0,0.7);">Week ${week} Results</p>
+  </div>
+
+  <div style="padding: 30px; background: #000;">
+    <h2 style="color: #f5c518; margin-bottom: 20px;">🏆 Week ${week} Winners</h2>
+    ${generateWeekTopThree(standings, week)}
+
+    <h2 style="color: #f5c518; margin: 30px 0 20px 0;">📋 How Everyone Did — Week ${week}</h2>
+    ${generateFullWeekBreakdown(standings, week)}
+
+    <h2 style="color: #f5c518; margin: 30px 0 20px 0;">📊 Season Standings</h2>
+    ${generateStandingsTable(standings)}
+
+    <div style="margin-top: 30px; padding: 20px; background: #111; border-radius: 8px;">
+      <p style="margin: 0; color: #ccc; font-size: 14px; text-align: center;">
+        Make your picks for Week ${week + 1} at<br>
+        <a href="https://www.dumbluckcup.com" style="color: #667eea; text-decoration: none; font-weight: 600;">
+          dumbluckcup.com
+        </a>
+      </p>
+    </div>
+  </div>
+
+  <div style="padding: 20px; background: #000; text-align: center; border-radius: 0 0 12px 12px; border-top: 1px solid #333;">
+    <p style="margin: 0; color: #999; font-size: 12px;">
+      Dumb Luck Cup • Est. 2013 • 13 Seasons of Glory
+    </p>
+  </div>
+</div>
+  `;
+
+  document.getElementById('emailContent').innerHTML = emailHTML;
+  document.getElementById('emailPreview').style.display = 'block';
+}
+
+function generateWeekTopThree(standings, week) {
+  const weekStandings = standings
+    .map(s => ({ player: s.player, week: s.weeks.find(w => w.week === week) }))
+    .filter(s => s.week)
+    .sort((a, b) => b.week.points - a.week.points)
+    .slice(0, 3);
+
+  if (weekStandings.length === 0) {
+    return '<p style="color:#999;font-size:14px;">No scored games for this week yet.</p>';
+  }
+
+  const medals = ['🥇', '🥈', '🥉'];
+
+  return weekStandings.map((s, i) => `
+    <div style="padding: 15px; margin-bottom: 10px; background: ${i === 0 ? '#2a2408' : '#111'}; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <span style="font-size: 24px; margin-right: 10px;">${medals[i]}</span>
+        <strong style="font-size: 18px; color: #eee;">${s.player}</strong>
+      </div>
+      <div style="font-size: 20px; font-weight: bold; color: ${i === 0 ? '#f5c518' : '#ccc'};">
+        ${s.week.points} pts
+      </div>
+    </div>
+  `).join('');
+}
+
+// Full per-player breakdown for the week, not just the top 3 — every
+// roster player shows up, including 0/0 if they didn't pick that week.
+function generateFullWeekBreakdown(standings, week) {
+  const rows = standings
+    .map(s => ({ player: s.player, week: s.weeks.find(w => w.week === week) }))
+    .sort((a, b) => (b.week?.points || 0) - (a.week?.points || 0));
+
+  return `
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+      <thead>
+        <tr style="background: #111;">
+          <th style="padding: 10px; text-align: left; border-bottom: 2px solid #333; color: #ccc; font-size: 12px;">Player</th>
+          <th style="padding: 10px; text-align: center; border-bottom: 2px solid #333; color: #ccc; font-size: 12px;">Record</th>
+          <th style="padding: 10px; text-align: right; border-bottom: 2px solid #333; color: #ccc; font-size: 12px;">Points</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rows.map(r => `
+          <tr style="border-bottom: 1px solid #222;">
+            <td style="padding: 8px 10px; color: #eee; font-size: 14px;">${r.player}</td>
+            <td style="padding: 8px 10px; text-align: center; color: #999; font-size: 13px;">
+              ${r.week ? `${r.week.wins}-${r.week.losses}-${r.week.pushes}` : '—'}
+            </td>
+            <td style="padding: 8px 10px; text-align: right; font-weight: 600; color: #f5c518; font-size: 14px;">
+              ${r.week ? r.week.points : 0}
+            </td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function generateStandingsTable(standings) {
+  return `
+    <table style="width: 100%; border-collapse: collapse;">
+      <thead>
+        <tr style="background: #111;">
+          <th style="padding: 12px; text-align: left; border-bottom: 2px solid #333; color: #ccc;">Rank</th>
+          <th style="padding: 12px; text-align: left; border-bottom: 2px solid #333; color: #ccc;">Player</th>
+          <th style="padding: 12px; text-align: right; border-bottom: 2px solid #333; color: #ccc;">Total Points</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${standings.map((s, i) => `
+          <tr style="border-bottom: 1px solid #222;">
+            <td style="padding: 10px; color: #999;">${i + 1}</td>
+            <td style="padding: 10px; color: #eee; font-weight: ${i < 3 ? '600' : '400'};">
+              ${i < 3 ? ['🥇', '🥈', '🥉'][i] + ' ' : ''}${s.player}
+            </td>
+            <td style="padding: 10px; text-align: right; font-weight: 600; color: ${i === 0 ? '#f5c518' : '#eee'};">
+              ${s.totalPoints}
+            </td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+// Roster-restricted (same 12 real players everywhere else in this app),
+// using the shared scoring functions so this can never disagree with the
+// leaderboard or admin panel. Every roster player appears even at 0
+// points; per-week records (wins/losses/pushes) are tracked alongside
+// points so the email can show a real "how everyone did" breakdown, not
+// just a point total.
+function calculateStandings(allPicks, games) {
+  const roster = typeof PLAYER_EMAILS !== 'undefined' ? Object.keys(PLAYER_EMAILS) : Object.keys(allPicks);
+
+  return roster.map(playerName => {
+    const playerPicks = allPicks[playerName] || {};
+    let totalPoints = 0;
+    const weeks = [];
+
+    for (const [gameId, pick] of Object.entries(playerPicks)) {
+      const game = games.find(g => g.id === gameId);
+      if (!game || !isValidScore(game.homeScore) || !isValidScore(game.awayScore) || !isValidSpread(game.finalSpread)) continue;
+
+      const { result, points } = scorePickResult(game.homeScore, game.awayScore, game.finalSpread, sideOfPick(game, pick));
+      totalPoints += points;
+
+      const week = game.week;
+      let weekData = weeks.find(w => w.week === week);
+      if (!weekData) {
+        weekData = { week, points: 0, wins: 0, losses: 0, pushes: 0 };
+        weeks.push(weekData);
+      }
+      weekData.points += points;
+      if (result === 'WIN') weekData.wins++;
+      else if (result === 'PUSH') weekData.pushes++;
+      else weekData.losses++;
+    }
+
+    return { player: playerName, totalPoints, weeks };
+  }).sort((a, b) => b.totalPoints - a.totalPoints);
+}
+
+async function copyEmailHTML() {
+  const node = document.getElementById('emailContent');
+  const html = node.innerHTML;
+
+  // writeText() puts the markup on the clipboard as PLAIN TEXT, which is why
+  // pasting into Gmail used to produce a wall of angle brackets. The clipboard
+  // needs the content flagged as text/html for Gmail to render it as an email.
+  try {
+    await navigator.clipboard.write([
+      new ClipboardItem({
+        'text/html':  new Blob([html],            { type: 'text/html'  }),
+        'text/plain': new Blob([node.innerText],  { type: 'text/plain' })
+      })
+    ]);
+    alert('✅ Copied as formatted email.\n\nPaste straight into a Gmail compose window — it will arrive laid out, not as code.');
+    return;
+  } catch (err) {
+    console.warn('ClipboardItem write failed, falling back to selection copy:', err);
+  }
+
+  // Fallback for older browsers: select the rendered preview and copy the
+  // selection, which the browser also puts on the clipboard as rich text.
+  try {
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    const ok = document.execCommand('copy');
+    sel.removeAllRanges();
+    if (!ok) throw new Error('execCommand returned false');
+    alert('✅ Copied as formatted email.\n\nPaste straight into a Gmail compose window.');
+  } catch (err2) {
+    console.error('Copy failed:', err2);
+    alert('❌ Copy failed. Select the preview above and copy it by hand.');
+  }
+}
+
+// The Week field used to sit at a hard-coded 8, left over from testing, which
+// meant every email started life pointing at the wrong week. Take it from the
+// data instead: the newest week that has games is the one being emailed about.
+async function initEmailWeekDefault() {
+  const field = document.getElementById('emailWeek');
+  if (!field) return;
+  try {
+    const allGames = await DLC_DB.loadGames();
+    const weeks = (allGames || []).map(g => g && g.week).filter(Number.isFinite);
+    if (weeks.length) field.value = Math.max(...weeks);
+  } catch (err) {
+    console.warn('Could not set default email week:', err);
+  }
+}
+
+// ── "The board is open" announcement ──────────────────────────────────────
+// The other generator emails results after a week ends. This one goes out at
+// the start of a week, when the slate has just been imported and nobody has
+// picked yet, so it reads from the games rather than from the scores.
+async function generatePicksLiveEmail() {
+  const week = parseInt(document.getElementById('emailWeek').value);
+
+  const allGames = await DLC_DB.loadGames();
+  const allPicks = await DLC_DB.loadAllPlayerPicks();
+  const weekGames = (allGames || []).filter(g => g && g.week === week);
+
+  if (!weekGames.length) {
+    alert(`No games loaded for Week ${week}. Import the slate first, or check the week number.`);
+    return;
+  }
+
+  const nfl = weekGames.filter(g => normaliseLeague(g.league) === 'NFL').length;
+  const cfb = weekGames.length - nfl;
+
+  const kickoffs = weekGames
+    .map(g => new Date(g.gameTime))
+    .filter(d => !isNaN(d))
+    .sort((a, b) => a - b);
+
+  const fmt = (d) => d.toLocaleString('en-US', {
+    timeZone: 'America/Los_Angeles',
+    weekday: 'long', month: 'long', day: 'numeric',
+    hour: 'numeric', minute: '2-digit'
+  }) + ' PT';
+
+  const firstKick = kickoffs.length ? fmt(kickoffs[0]) : '';
+
+  // Standings so far, so the note carries a little needle along with the news.
+  // Rank by points rather than by list position: slice(0, 3) would hand bronze
+  // to whichever of two tied players happened to sort first, and the family
+  // will absolutely notice if the site and the email disagree about third.
+  const standings = calculateStandings(allPicks, allGames) || [];
+  const scored = standings.filter(s => s.totalPoints > 0);
+  const medals = ['🥇', '🥈', '🥉'];
+
+  const medalRows = scored.map(s => {
+    const rank = 1 + scored.filter(o => o.totalPoints > s.totalPoints).length;
+    if (rank > 3) return '';
+    return `
+        <tr>
+          <td style="padding:8px 0; color:#fff; font-size:15px;">${medals[rank - 1]} ${s.player}</td>
+          <td style="padding:8px 0; color:#f5c518; font-size:15px; font-weight:700; text-align:right;">${s.totalPoints} pts</td>
+        </tr>`;
+  }).join('');
+
+  const standingsBlock = scored.length ? `
+    <h2 style="color:#f5c518; margin:30px 0 14px 0; font-size:18px;">📊 Where We Stand</h2>
+    <table style="width:100%; border-collapse:collapse;">${medalRows}</table>
+    <p style="margin:10px 0 0 0; color:#999; font-size:13px;">Season points. Everyone else is still very much in it.</p>
+  ` : '';
+
+  const emailHTML = `
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #000;">
+  <div style="background: linear-gradient(135deg, #f5c518 0%, #d4a017 100%); padding: 30px; text-align: center; border-radius: 12px 12px 0 0;">
+    <h1 style="margin: 0; font-size: 32px; color: #000;">🏈 Dumb Luck Cup</h1>
+    <p style="margin: 10px 0 0 0; font-size: 18px; color: rgba(0,0,0,0.7);">Week ${week} — The Board Is Open</p>
+  </div>
+
+  <div style="padding: 30px; background: #000;">
+    <p style="margin: 0 0 18px 0; color: #eee; font-size: 16px; line-height: 1.6;">
+      The Week ${week} slate is loaded and the board is open for business.
+      There are <strong style="color:#f5c518;">${weekGames.length} games</strong> waiting on you
+      — ${nfl} in the NFL and ${cfb} in college — and every one of them has a spread attached.
+    </p>
+
+    <p style="margin: 0 0 24px 0; color: #eee; font-size: 16px; line-height: 1.6;">
+      Pick as many or as few as you like. Each game locks at its own kickoff,
+      so a pick you have not made by then is a pick you do not get.
+      ${firstKick ? `First one off the board is <strong style="color:#f5c518;">${firstKick}</strong>.` : ''}
+    </p>
+
+    <div style="text-align:center; margin: 28px 0;">
+      <a href="https://www.dumbluckcup.com"
+         style="display:inline-block; background:#f5c518; color:#000; text-decoration:none; font-weight:800; font-size:17px; padding:16px 38px; border-radius:8px;">
+        Make Your Picks →
+      </a>
+    </div>
+
+    ${standingsBlock}
+
+    <div style="margin-top: 30px; padding: 20px; background: #111; border-radius: 8px;">
+      <p style="margin: 0; color: #ccc; font-size: 14px; text-align: center; line-height:1.6;">
+        Good luck. You will need it — that is rather the point.<br>
+        <a href="https://www.dumbluckcup.com" style="color: #667eea; text-decoration: none; font-weight: 600;">
+          dumbluckcup.com
+        </a>
+      </p>
+    </div>
+  </div>
+
+  <div style="padding: 20px; background: #000; text-align: center; border-radius: 0 0 12px 12px; border-top: 1px solid #333;">
+    <p style="margin: 0; color: #999; font-size: 12px;">
+      Dumb Luck Cup • Est. 2013 • 13 Seasons of Glory
+    </p>
+  </div>
+</div>
+  `;
+
+  document.getElementById('emailContent').innerHTML = emailHTML;
+  document.getElementById('emailPreview').style.display = 'block';
+}
+
+function copyPlainText() {
+  const emailContent = document.getElementById('emailContent').innerHTML;
+  const plainText = emailContent
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/p>/gi, '\n\n')
+    .replace(/<[^>]*>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\n{3,}/g, '\n\n');
+    
+  navigator.clipboard.writeText(plainText).then(() => {
+    alert('✅ Plain text copied to clipboard!');
+  }).catch(err => {
+    console.error('Copy failed:', err);
+    alert('❌ Copy failed.');
+  });
+}
+
+</script>
+
 </body>
 </html>
